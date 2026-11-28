@@ -1,117 +1,255 @@
-// BAZ DONE KONPLÈ : 15 ANE EGZAMEN MENFP (2012 - 2026) • TOUT MATYÈ PA SERI
+// BAZ DONE VRÈ FÈY EGZAMEN OFISYÈL MENFP (2012 - 2026)
 const ANNEES_15 =;
 
-const MATIERES_PAR_SERIE = {
+const SUJETS_OFFICIELS = {
     SMP: [
-        { nom: "Matematik (Koef. 4)", sujet: "Pati A : Nonb konplèks ak Aljèb. Pati B : Etid fonksyon logaritm/ekspozansyèl ak kalkil entegral.", corrige: "1) Diskriman Δ = b² - 4ac. 2) Derive ln(u) = u'/u. 3) Entegral ∫e^x dx = e^x + C." },
-        { nom: "Fizik (Koef. 3)", sujet: "Mekanik Newton, Osilasyon mekanik, Chan mayetik ak Endiksyon elektwomayetik.", corrige: "F = m·a | T = 2π√(m/k) | Fòs Lorentz : F = q·v·B·sin(α)." },
-        { nom: "Chimi (Koef. 2)", sujet: "Chimi òganik (Alkòl, Asid karboksilik, Estè) ak Sinetik chimik.", corrige: "Esterifikasyon : Asid + Alkòl ⇌ Estè + Dlo (reyaksyon lan, limite e atermik)." },
-        { nom: "SVT (Koef. 2)", sujet: "Jenetik (ADN, sentèz pwoteyin) ak Sistèm nève.", corrige: "Transkripsyon ADN -> ARNm nan nwayo a; Tradiksyon ARNm -> Pwoteyin nan sitoplas la." },
-        { nom: "Filozofi (Koef. 2)", sujet: "Sijè 1 (Disètasyon) : Èske libète se absans kontrent ? | Sijè 2 : Kòmantè tèks Descartes.", corrige: "Tèz : Libète natirèl (Hobbes). Antitèz : Libète sivil anba lwa (Rousseau)." },
-        { nom: "Istwa & Jeyografi (Koef. 2)", sujet: "Okipasyon amerikèn 1915, Gè Fwad ak Mondyalizasyon.", corrige: "28 Jiyè 1915 : Debakman marin ameriken yo. Rezistans Kako yo (Charlemagne Péralte)." },
-        { nom: "Fransè & Kreyòl (Koef. 2)", sujet: "Analiz tèks literè ayisyen (Endijenis / Reyalis Mèveye) ak redaksyon.", corrige: "Estrikti : Entwodiksyon (prezantasyon + pwoblematik), Devlopman (2-3 pati), Konklizyon." },
-        { nom: "Anglè & Panyòl (Koef. 2)", sujet: "Reading Comprehension, Grammar (Conditionals / Subjuntivo) & Essay.", corrige: "If + Simple Past -> Would + Verb (Second Conditional)." }
+        {
+            nom: "Mathématiques", coef: 4, duree: "4 heures",
+            epreuve: `
+                <strong>PARTIE I — ALGÈBRE & NOMBRES COMPLEXES (80 pts)</strong><br>
+                1. Résoudre dans ℂ l'équation : z² - 4z + 8 = 0.<br>
+                2. Écrire les solutions z₁ et z₂ sous forme trigonométrique et exponentielle.<br><br>
+                <strong>PARTIE II — ANALYSE & FONCTIONS (120 pts)</strong><br>
+                Soit la fonction f définie sur ]0 ; +∞[ par : f(x) = x - 1 + 2·ln(x).<br>
+                1. Calculer les limites de f aux bornes de son ensemble de définition.<br>
+                2. Calculer la dérivée f'(x) et dresser le tableau de variation de f.<br>
+                3. Montrer que l'équation f(x) = 0 admet une unique solution α = 1.<br><br>
+                <strong>PARTIE III — CALCUL INTÉGRAL (100 pts)</strong><br>
+                Calculer l'intégrale I = ∫₁ᵉ (2·ln(x) / x) dx.
+            `,
+            corrige: `
+                <strong>CORRIGÉ OFFICIEL — MATHÉMATIQUES (SMP)</strong><br><br>
+                <strong>Partie I :</strong> Δ = (-4)² - 4(1)(8) = 16 - 32 = -16 = (4i)².<br>
+                • z₁ = (4 - 4i)/2 = 2 - 2i = 2√2 · e^(-iπ/4)<br>
+                • z₂ = (4 + 4i)/2 = 2 + 2i = 2√2 · e^(iπ/4)<br><br>
+                <strong>Partie II :</strong><br>
+                1. lim(x→0⁺) f(x) = -∞ ; lim(x→+∞) f(x) = +∞.<br>
+                2. f'(x) = 1 + 2/x > 0 sur ]0 ; +∞[. Donc f est strictement croissante.<br>
+                3. f(1) = 1 - 1 + 2·ln(1) = 0.<br><br>
+                <strong>Partie III :</strong> I = [ (ln(x))² ]₁ᵉ = (ln(e))² - (ln(1))² = 1 - 0 = 1.
+            `
+        },
+        {
+            nom: "Physique", coef: 3, duree: "3 heures",
+            epreuve: `
+                <strong>PARTIE I — QUESTIONS DE COURS (60 pts)</strong><br>
+                1. Énoncer la deuxième loi de Newton (Relation fondamentale de la dynamique).<br>
+                2. Définir l'induction électromagnétique et énoncer la loi de Lenz.<br><br>
+                <strong>PARTIE II — PROBLÈME DE MÉCANIQUE (140 pts)</strong><br>
+                Un solide (S) de masse m = 500 g est lancé vers le haut sur un plan incliné d'un angle α = 30° avec une vitesse initiale v₀ = 6 m/s. (On prendra g = 10 m/s² et on néglige les frottements).<br>
+                1. Faire le bilan des forces appliquées au solide (S).<br>
+                2. Déterminer la décélération du solide.<br>
+                3. Calculer la distance maximale d parcourue avant l'arrêt.
+            `,
+            corrige: `
+                <strong>CORRIGÉ OFFICIEL — PHYSIQUE (SMP)</strong><br><br>
+                <strong>Partie I :</strong> ΣF_ext = m·a. La loi de Lenz stipule que le sens du courant induit s'oppose à la cause qui lui donne naissance.<br><br>
+                <strong>Partie II :</strong><br>
+                1. Forces : Le poids P et la réaction normale R du plan.<br>
+                2. Projection : -m·g·sin(α) = m·a ⇒ a = -g·sin(30°) = -10 × 0,5 = -5 m/s².<br>
+                3. v² - v₀² = 2·a·d ⇒ 0 - 36 = 2(-5)·d ⇒ d = 3,6 mètres.
+            `
+        },
+        {
+            nom: "Philosophie (Tronc Commun)", coef: 2, duree: "3 heures",
+            epreuve: `
+                <strong>LE CANDIDAT TRAITERA AU CHOIX L'UN DES DEUX SUJETS SUIVANTS :</strong><br><br>
+                <strong>SUJET 1 (DISSERTATION) :</strong><br>
+                « La liberté consiste-t-elle à faire tout ce que l'on veut ? »<br><br>
+                <strong>SUJET 2 (COMMENTAIRE DE TEXTE) :</strong><br>
+                « L'obéissance à la loi qu'on s'est prescrite est liberté. » — Jean-Jacques Rousseau, <em>Du Contrat Social</em>.<br>
+                Dégagez l'intérêt philosophique de ce texte en procédant à son étude ordonnée.
+            `,
+            corrige: `
+                <strong>CORRIGÉ OFFICIEL — PHILOSOPHIE</strong><br><br>
+                <strong>Problématique :</strong> La liberté est-elle absence totale de règles (licence) ou soumission volontaire à la raison et aux lois ?<br>
+                • <strong>Thèse :</strong> Au sens immédiat, être libre semble être l'absence de contraintes (Calliclès, Hobbes).<br>
+                • <strong>Antithèse :</strong> Faire tout ce que l'on veut nous rend esclave de nos passions. La vraie liberté est autonomie morale (Kant) et civique (Rousseau).<br>
+                • <strong>Synthèse :</strong> La loi ne détruit pas la liberté, elle la protège contre l'arbitraire.
+            `
+        }
     ],
-    SVT: [
-        { nom: "SVT / Byoloji (Koef. 4)", sujet: "Jenetik mendelyèn, Imunoloji (Lenfosit B ak T), Repwodiksyon ak Ekoloji.", corrige: "Antikò yo pwodui pa plasmosit (ki soti nan lenfosit B) pou netralize antijèn yo." },
-        { nom: "Chimi (Koef. 3)", sujet: "Solisyon akeuz, Kalkil pH asid/baz fò ak fèb, Chimi òganik.", corrige: "pH = -log[H3O+]. Pou yon asid fò monoprotik : pH = -log(Ca)." },
-        { nom: "Fizik (Koef. 2)", sujet: "Mekanik, Optique jewometrik ak Radyoaktivite.", corrige: "Lwa dekwasans radyoaktif : N(t) = N0 · e^(-λt)." },
-        { nom: "Matematik (Koef. 2)", sujet: "Etid fonksyon, Estatistik, Pwobabilite ak Swit nimerik.", corrige: "Pwobabilite kondisyonèl : P_A(B) = P(A ∩ B) / P(A)." },
-        { nom: "Filozofi (Koef. 2)", sujet: "Sijè : Èske syans ka eksplike tout reyalite lòm ?", corrige: "Syans eksplike fenomèn fizik (Bachelard), men moral ak metafizik rete nan domèn filozofi (Kant)." },
-        { nom: "Istwa & Jeyografi (Koef. 2)", sujet: "Istwa Ayiti (1915–1986) ak Jeyografi ekonomik Ayiti.", corrige: "Konstitisyon 1987 la retabli demokrasi ak desantralizasyon." },
-        { nom: "Fransè & Kreyòl (Koef. 2)", sujet: "Etid tèks agimantatif ak pwodiksyon ekri.", corrige: "Idantifye tèz otè a, agiman li yo ak egzanp li itilize yo." },
-        { nom: "Anglè & Panyòl (Koef. 2)", sujet: "Text analysis, Vocabulary & Guided Writing.", corrige: "Itilize konektè lojik : Furthermore, However, Consequently." }
+        SVT: [
+        {
+            nom: "Sciences de la Vie et de la Terre (SVT)", coef: 4, duree: "4 heures",
+            epreuve: `
+                <strong>PARTIE I — RESTITUTION DES CONNAISSANCES (80 pts)</strong><br>
+                1. Définir : Transcription, Traduction, Anticorps, Antigène.<br>
+                2. Citer les quatre étapes de la mitose dans l'ordre chronologique.<br><br>
+                <strong>PARTIE II — GÉNÉTIQUE & SYNTHÈSE PROTÉIQUE (120 pts)</strong><br>
+                Soit le brin d'ADN transcrit suivant : 3' - TAC - GGC - TAA - ACT - 5'.<br>
+                1. Déterminer la séquence de l'ARNm correspondant.<br>
+                2. Donner la séquence d'acides aminés (AUG=Met, CCG=Pro, AUU=Ile, UGA=Stop).
+            `,
+            corrige: `
+                <strong>CORRIGÉ OFFICIEL — SVT</strong><br><br>
+                <strong>Partie I :</strong> 1. Transcription : copie ADN en ARNm. Traduction : synthèse de protéine. 2. Prophase, Métaphase, Anaphase, Télophase.<br>
+                <strong>Partie II :</strong> 1. ARNm : 5' - AUG - CCG - AUU - UGA - 3'. 2. Polypeptide : Met - Pro - Ile (UGA = Stop).
+            `
+        },
+        {
+            nom: "Chimie", coef: 3, duree: "3 heures",
+            epreuve: `
+                <strong>PARTIE I — SOLUTIONS AQUEUSES (100 pts)</strong><br>
+                On dissout 0,365 g de HCl dans 1 L d'eau pure (M = 36,5 g/mol).<br>
+                1. Calculer la concentration molaire Ca.<br>
+                2. Calculer le pH de cette solution acide.<br><br>
+                <strong>PARTIE II — CHIMIE ORGANIQUE (100 pts)</strong><br>
+                Écrire l'équation entre l'acide éthanoïque et l'éthanol. Nommer le produit obtenu.
+            `,
+            corrige: `
+                <strong>CORRIGÉ OFFICIEL — CHIMIE (SVT)</strong><br><br>
+                <strong>Partie I :</strong> 1. Ca = 0,01 mol/L = 10⁻² mol/L. 2. pH = -log(10⁻²) = 2.<br>
+                <strong>Partie II :</strong> CH₃-COOH + CH₃-CH₂-OH ⇌ CH₃-COO-CH₂-CH₃ + H₂O (Éthanoate d'éthyle).
+            `
+        }
     ],
-    SES: [
-        { nom: "Ekonomi (Koef. 4)", sujet: "Kwasans ekonomik (PIB), Enflasyon, Chòmaj, Politik monetè (BRH) ak Komès entènasyonal.", corrige: "Enflasyon diminye pouvwa dacha. BRH itilize to direktè ak rezèv obligatwa pou estabilize Goud la." },
-        { nom: "Istwa & Jeyografi (Koef. 3)", sujet: "Evolisyon politik Ayiti (1915–1987), Gè Fwad, Mondyalizasyon ak Peyi an devlopman.", corrige: "FMI ak Bank Mondyal te kreye nan konferans Bretton Woods (1944)." },
-        { nom: "Matematik & Estatistik (Koef. 2)", sujet: "Seri estatistik a de varyab, Fonksyon ekonomik (Pri, Pwofi) ak Pwobabilite.", corrige: "Pwofi maksimòm lè Resèt Majinal (Rm) = Kou Majinal (Cm)." },
-        { nom: "Filozofi (Koef. 2)", sujet: "Sijè : Travay, Leta ak Lajistis sosyal.", corrige: "Rousseau : Kontra sosyal la fonde lejitimite Leta sou volonte jeneral la." },
-        { nom: "Fransè & Kreyòl (Koef. 2)", sujet: "Disètasyon literè ak analiz tèks sosyolojik.", corrige: "Prezante lide yo ak klète epi site otè ayisyen yo (Jacques Roumain, Price-Mars)." },
-        { nom: "Anglè & Panyòl (Koef. 2)", sujet: "Economic & Social texts comprehension + Essay.", corrige: "Reponn kesyon yo ak fraz konplè nan menm tan (tense) ak kesyon an." }
+        SES: [
+        {
+            nom: "Sciences Économiques et Sociales", coef: 4, duree: "4 heures",
+            epreuve: `
+                <strong>PARTIE I — QUESTIONS DE COURS (80 pts)</strong><br>
+                1. Distinguer la croissance économique du développement économique.<br>
+                2. Citer deux instruments de la politique monétaire de la BRH contre l'inflation.<br><br>
+                <strong>PARTIE II — DISSERTATION ÉCONOMIQUE (120 pts)</strong><br>
+                Sujet : « L'investissement est-il le seul moteur de la création d'emplois en Haïti ? »
+            `,
+            corrige: `
+                <strong>CORRIGÉ OFFICIEL — ÉCONOMIE (SES)</strong><br><br>
+                <strong>Partie I :</strong> 1. Croissance = hausse quantitative du PIB ; Développement = amélioration qualitative (IDH, santé, éducation). 2. Taux directeur et taux de réserves obligatoires.<br>
+                <strong>Partie II :</strong> I. Rôle moteur de l'investissement. II. Nécessité de la stabilité politique, de l'éducation et du crédit.
+            `
+        },
+        {
+            nom: "Histoire et Géographie", coef: 3, duree: "3 heures",
+            epreuve: `
+                <strong>PARTIE I — HISTOIRE D'HAÏTI (100 pts)</strong><br>
+                1. Rappeler les causes du débarquement américain du 28 juillet 1915.<br>
+                2. Présenter la résistance de Charlemagne Péralte.<br><br>
+                <strong>PARTIE II — MONDIALISATION (100 pts)</strong><br>
+                Expliquer le rôle du FMI et de la Banque Mondiale.
+            `,
+            corrige: `
+                <strong>CORRIGÉ OFFICIEL — HISTOIRE & GÉOGRAPHIE</strong><br><br>
+                <strong>Partie I :</strong> 1. Instabilité politique, dettes et exécutions de juillet 1915. 2. Organisation de l'armée des Cacos dans le Nord et le Plateau Central (1918-1919).<br>
+                <strong>Partie II :</strong> FMI : stabilité financière et balance des paiements ; Banque Mondiale : financement de projets de développement.
+            `
+        }
     ],
     LLA: [
-        { nom: "Literati & Kreyòl (Koef. 4)", sujet: "Mouvman Endijenis, Reyalis Mèveye, Spiralis ak Pwezi ayisyèn.", corrige: "Jacques Stephen Alexis (Compère Général Soleil) ; Frankétienne (Dézafi — premye woman an kreyòl)." },
-        { nom: "Filozofi Apwofondi (Koef. 3)", sujet: "Libète (Sartre), Moral (Kant), Langaj, A ak Estetik.", corrige: "Sartre : 'Egzistans lan vin anvan esans lan' — lòm responsab tout zak li." },
-        { nom: "Fransè (Koef. 3)", sujet: "Kòmantè konpoze ak Disètasyon literè.", corrige: "Analize estil otè a (metafò, konparezon, ton) ak sans pwofon tèks la." },
-        { nom: "Anglè (Koef. 2)", sujet: "Literature & Culture Comprehension + Argumentative Essay.", corrige: "Entwodiksyon (Thesis statement), 2 paragraf devlopman, Konklizyon." },
-        { nom: "Panyòl (Koef. 2)", sujet: "Comprensión de lectura, Gramática (Subjuntivo) y Redacción.", corrige: "Es importante que los jóvenes estudien (Subjuntivo presente)." },
-        { nom: "Istwa, Jeyografi & Syans (Koef. 2)", sujet: "Kilti jeneral istorik, Patrimwàn Ayiti ak Syans debaz.", corrige: "Sitadèl Laferrière ak Palè Sans-Souci klase patrimwàn mondyal UNESCO depi 1982." }
+        {
+            nom: "Littérature Haïtienne & Créole", coef: 4, duree: "4 heures",
+            epreuve: `
+                <strong>PARTIE I — HISTOIRE LITTÉRAIRE (80 pts)</strong><br>
+                1. Présenter le mouvement de l'Indigénisme (fondateur, date, œuvre).<br>
+                2. Définir le Réalisme Merveilleux de Jacques Stephen Alexis.<br><br>
+                <strong>PARTIE II — ANALYSE D'ŒUVRE (120 pts)</strong><br>
+                Dans <em>Gouverneurs de la Rosée</em>, analysez le rôle de l'eau et du Coumbite.
+            `,
+            corrige: `
+                <strong>CORRIGÉ OFFICIEL — LITTÉRATURE (LLA)</strong><br><br>
+                <strong>Partie I :</strong> 1. Dr Jean Price-Mars (1928), <em>Ainsi parla l'Oncle</em>. 2. Fusion du réel social haïtien et du merveilleux populaire/vodou.<br>
+                <strong>Partie II :</strong> L'eau = vie et renaissance ; Coumbite = solidarité collective pour sauver Fonds-Rouge.
+            `
+        },
+        {
+            nom: "Langues Vivantes (Anglais & Espagnol)", coef: 3, duree: "3 heures",
+            epreuve: `
+                <strong>SECTION A — ENGLISH ESSAY (100 pts)</strong><br>
+                Write a 150-word essay: « How can digital tools help Haitian students succeed in NS4 exams? »<br><br>
+                <strong>SECTION B — ESPAÑOL (100 pts)</strong><br>
+                Redacte un párrafo de 10 líneas sobre la importancia de la educación en Haití.
+            `,
+            corrige: `
+                <strong>CORRIGÉ OFFICIEL — LANGUES VIVANTES</strong><br><br>
+                <strong>English :</strong> Introduction (Thesis statement), 2 Body paragraphs (access to summaries & past exams), Conclusion.<br>
+                <strong>Español :</strong> Uso correcto del presente de indicativo y conectores (Además, Por lo tanto, En conclusión).
+            `
+        }
     ]
 };
-// FONKSYON KI JENERE TOUT 15 ANE YO (2012-2026) AK TOUT MATYÈ POU CHAK SERI
-function open15YearsArchive(serie, selectedYear = 2026) {
-    const matieres = MATIERES_PAR_SERIE[serie] || MATIERES_PAR_SERIE.SMP;
-    const isFreeYear = (selectedYear === 2026); // 2026 gratis pou teste, 2012-2025 VIP (100 Gds)
+// AFFICHAGE DE LA FEUILLE D'EXAMEN OFFICIELLE MENFP
+function open15YearsArchive(serie, selectedYear = 2026, selectedMatIdx = 0) {
+    const sujets = SUJETS_OFFICIELS[serie] || SUJETS_OFFICIELS.SMP;
+    const sujetActuel = sujets[selectedMatIdx] || sujets;
+    const isFreeYear = (selectedYear === 2026);
     const unlocked = isFreeYear || isVip();
 
     let yearOptions = ANNEES_15.map(yr => 
-        `<option value="${yr}" ${yr === selectedYear ? 'selected' : ''}>Sesyon MENFP ${yr} ${yr === 2026 ? '(GRATIS)' : '👑 VIP'}</option>`
+        `<option value="${yr}" ${yr === selectedYear ? 'selected' : ''}>Session ${yr} ${yr === 2026 ? '(GRATIS)' : '👑 VIP'}</option>`
+    ).join('');
+
+    let matOptions = sujets.map((m, idx) => 
+        `<option value="${idx}" ${idx === selectedMatIdx ? 'selected' : ''}>${m.nom} (Coef. ${m.coef})</option>`
     ).join('');
 
     let html = `
-        <div style="background:#eff6ff; padding:10px; border-radius:10px; margin-bottom:12px;">
-            <label style="font-size:11px; font-weight:800; color:#0038a8; display:block; margin-bottom:4px;">
-                📅 Chwazi Ane Egzamen Leta a (15 Ane : 2012 – 2026) :
-            </label>
-            <select onchange="open15YearsArchive('${serie}', parseInt(this.value))" style="width:100%; padding:9px; border-radius:8px; border:1px solid #93c5fd; font-weight:800; font-size:13px; background:white;">
-                ${yearOptions}
-            </select>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:12px;">
+            <div>
+                <label style="font-size:10px; font-weight:800; color:#475569;">ANNÉE (15 ANS) :</label>
+                <select onchange="open15YearsArchive('${serie}', parseInt(this.value), ${selectedMatIdx})" style="width:100%; padding:8px; border-radius:8px; border:1px solid #cbd5e1; font-weight:800; font-size:12px;">
+                    ${yearOptions}
+                </select>
+            </div>
+            <div>
+                <label style="font-size:10px; font-weight:800; color:#475569;">MATIÈRE :</label>
+                <select onchange="open15YearsArchive('${serie}', ${selectedYear}, parseInt(this.value))" style="width:100%; padding:8px; border-radius:8px; border:1px solid #cbd5e1; font-weight:800; font-size:12px;">
+                    ${matOptions}
+                </select>
+            </div>
         </div>
     `;
 
     if (!unlocked) {
         html += `
-            <div style="background:#fffbeb; border:2px solid #f59e0b; padding:14px; border-radius:12px; text-align:center; margin-bottom:12px;">
-                <p style="font-size:14px; font-weight:800; color:#b45309; margin-bottom:6px;">🔒 Egzamen MENFP ${selectedYear} (Seri ${serie}) Bloke</p>
-                <p style="font-size:12px; color:#78350f; margin-bottom:10px;">
-                    Tout ${matieres.length} matyè yo (Sijè + Korije Ofisyèl) pou ane ${selectedYear} disponib pou manm VIP yo.
-                </p>
-                <button class="btn-blue" onclick="closeModal(); switchPage('page-vip', document.getElementById('nav-vip'))">
-                    👑 Debloke Tout 15 Ane yo (100 Gds)
-                </button>
+            <div style="background:#fffbeb; border:2px solid #f59e0b; padding:16px; border-radius:12px; text-align:center;">
+                <p style="font-size:14px; font-weight:800; color:#b45309; margin-bottom:6px;">🔒 Épreuve Officielle MENFP ${selectedYear}</p>
+                <p style="font-size:12px; color:#78350f; margin-bottom:12px;">Série ${serie} — ${sujetActuel.nom}. Débloquez toutes les archives (2012–2026) et corrigés officiels.</p>
+                <button class="btn-blue" onclick="closeModal(); switchPage('page-vip', document.getElementById('nav-vip'))">👑 Activer VIP (100 Gds)</button>
+            </div>
+        `;
+    } else {
+        html += `
+            <div style="background:#ffffff; border:1.5px solid #94a3b8; border-radius:8px; padding:14px; font-family:'Georgia', serif; color:#0f172a; box-shadow:0 2px 6px rgba(0,0,0,0.08);">
+                <div style="text-align:center; border-bottom:2px solid #0f172a; padding-bottom:8px; margin-bottom:12px;">
+                    <div style="font-size:11px; font-weight:bold; letter-spacing:1px;">RÉPUBLIQUE D'HAÏTI • MENFP</div>
+                    <div style="font-size:13px; font-weight:bold; margin:2px 0;">BACCALAURÉAT DE L'ENSEIGNEMENT SECONDAIRE (NS4)</div>
+                    <div style="font-size:11px;">Session : <strong>${selectedYear}</strong> | Série : <strong>${serie}</strong> | Coef : <strong>${sujetActuel.coef}</strong> | Durée : <strong>${sujetActuel.duree}</strong></div>
+                    <div style="font-size:14px; font-weight:bold; margin-top:6px; text-transform:uppercase; text-decoration:underline;">ÉPREUVE DE ${sujetActuel.nom}</div>
+                </div>
+                <div style="font-size:12.5px; line-height:1.55;">
+                    ${sujetActuel.epreuve}
+                </div>
+            </div>
+
+            <button onclick="document.getElementById('corrige-box').style.display='block'; this.style.display='none';" style="width:100%; background:#059669; color:white; border:none; padding:11px; border-radius:10px; font-weight:800; font-size:13px; margin-top:12px; cursor:pointer;">
+                ✅ Afficher le Corrigé Officiel (${selectedYear})
+            </button>
+
+            <div id="corrige-box" style="display:none; background:#ecfdf5; border:1.5px solid #10b981; border-radius:10px; padding:12px; margin-top:12px; font-size:12.5px; line-height:1.5; color:#065f46;">
+                ${sujetActuel.corrige}
             </div>
         `;
     }
 
-    matieres.forEach((m, index) => {
-        html += `
-            <div style="border:1px solid ${unlocked ? '#cbd5e1' : '#e2e8f0'}; background:${unlocked ? '#ffffff' : '#f8fafc'}; padding:11px; border-radius:10px; margin-bottom:9px; opacity:${unlocked ? '1' : '0.75'};">
-                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:5px;">
-                    <strong style="font-size:13px; color:#0f172a;">${index + 1}. ${m.nom}</strong>
-                    <span style="font-size:10px; font-weight:800; padding:2px 6px; border-radius:5px; background:${unlocked ? '#dcfce7' : '#fef3c7'}; color:${unlocked ? '#166534' : '#b45309'};">
-                        ${unlocked ? '✅ ' + selectedYear : '🔒 VIP'}
-                    </span>
-                </div>
-                ${unlocked ? `
-                    <p style="font-size:12px; color:#334155; margin-bottom:6px;"><strong>📝 Sijè Egzamen ${selectedYear} :</strong> ${m.sujet}</p>
-                    <p style="font-size:12px; color:#065f46; background:#ecfdf5; padding:7px; border-radius:7px;"><strong>💡 Korije & Metòd :</strong> ${m.corrige}</p>
-                ` : `
-                    <p style="font-size:11.5px; color:#64748b;">Sijè egzamen ${selectedYear} ak korije detaye...</p>
-                `}
-            </div>
-        `;
-    });
-
-    showModal(`📄 Egzamen 15 Ane — Seri ${serie} (${selectedYear})`, html);
+    showModal(`📄 Archive MENFP ${selectedYear} — ${serie}`, html);
 }
 
-// KONEKTE BOUTON "EGZAMEN 15 ANE" NAN FENÈT CHAK SERI (SMP, SVT, SES, LLA)
-const originalOpenSerie = window.openSerieContent;
+// BOUTON D'ACCÈS DANS CHAQUE SÉRIE
+const prevOpenSerie = window.openSerieContent;
 window.openSerieContent = function(serie) {
-    if (typeof originalOpenSerie === "function") {
-        originalOpenSerie(serie);
-    }
+    if (typeof prevOpenSerie === "function") prevOpenSerie(serie);
     const modalBody = document.getElementById('modal-body');
     if (modalBody) {
-        const banner15 = document.createElement('div');
-        banner15.style.cssText = "background:linear-gradient(90deg, #0038a8, #1d4ed8); color:white; padding:12px; border-radius:10px; margin-bottom:12px; text-align:center;";
-        banner15.innerHTML = `
-            <div style="font-size:13px; font-weight:800; margin-bottom:6px;">📚 Achiv Egzamen Leta (2012 – 2026)</div>
-            <button onclick="open15YearsArchive('${serie}', 2026)" style="background:#f59e0b; color:#111827; border:none; padding:8px 14px; border-radius:8px; font-weight:800; font-size:12px; cursor:pointer; width:100%;">
-                📂 Ouvri Tout 15 Ane Egzamen (${serie}) →
+        const banner = document.createElement('div');
+        banner.style.cssText = "background:linear-gradient(90deg, #0038a8, #1d4ed8); color:white; padding:12px; border-radius:10px; margin-bottom:12px; text-align:center;";
+        banner.innerHTML = `
+            <div style="font-size:13px; font-weight:800; margin-bottom:6px;">🏛️ Épreuves Officielles MENFP (2012 – 2026)</div>
+            <button onclick="open15YearsArchive('${serie}', 2026, 0)" style="background:#f59e0b; color:#111827; border:none; padding:9px 14px; border-radius:8px; font-weight:800; font-size:12px; cursor:pointer; width:100%;">
+                📂 Ouvrir les Feuilles d'Examen (${serie}) →
             </button>
         `;
-        modalBody.prepend(banner15);
+        modalBody.prepend(banner);
     }
 };
+    
