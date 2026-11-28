@@ -248,14 +248,39 @@ const SALT = "42402215_AYITI_VIP";
             showModal("🌍 Bourses & Ambassadeur", html);
         }
 
+                function makeVipCode(id, plan) {
+            const raw = id.trim().toUpperCase() + "-" + plan + "-42402215";
+            let h = 0;
+            for (let i = 0; i < raw.length; i++) { h = ((h << 5) - h) + raw.charCodeAt(i); h |= 0; }
+            const sig = Math.abs(h).toString(36).toUpperCase().padStart(6, 'X').slice(0, 6);
+            return plan + "-" + id.trim().toUpperCase().replace('HT-', '') + "-" + sig;
+        }
+
         function checkVipCode() {
             const code = document.getElementById('vip-input').value.trim().toUpperCase();
-            const check = (plan) => {
-                const raw = devId + "-" + plan + "-" + SALT;
-                let h = 0;
-                for (let i = 0; i < raw.length; i++) { h = ((h << 5) - h) + raw.charCodeAt(i); h |= 0; }
-                return plan + "-" + devId.replace('HT-', '') + "-" + Math.abs(h).toString(36).toUpperCase().padStart(6, 'X').slice(0, 6);
-            };
+
+            // MÒD SEKRÈ ADMIN (Tape 42402215 pou ouvri jeneratè kòd la!)
+            if (code === "42402215") {
+                const targetId = prompt("🔐 ADMIN : Antre ID Aparèy Elèv la (ex: " + devId + ") :", devId);
+                if (!targetId) return;
+                const plan = confirm("Klike OK pou 1 ANE (400 Gds) — oswa Cancel pou 1 MWA (100 Gds)") ? "Y1" : "M1";
+                const generated = makeVipCode(targetId, plan);
+                prompt("Men Kòd VIP elèv la (Kopye l) :", generated);
+                return;
+            }
+
+            let days = 0;
+            if (code === makeVipCode(devId, "M1")) days = 30;
+            else if (code === makeVipCode(devId, "Y1")) days = 365;
+
+            if (days > 0) {
+                localStorage.setItem('vip_expiry', new Date().getTime() + (days * 86400000));
+                alert("🎉 Felisitasyon ! Kont VIP aktive pou " + days + " jou !");
+                loadProfile();
+            } else {
+                alert("❌ Kòd sa a pa bon pou aparèy " + devId);
+            }
+                    }
             let days = (code === check("M1")) ? 30 : ((code === check("Y1")) ? 365 : 0);
             if (days > 0) {
                 localStorage.setItem('vip_expiry', new Date().getTime() + (days * 86400000));
