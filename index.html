@@ -4,129 +4,39 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Bac & UEH Prep - Ayiti</title>
-        <link rel="manifest" href="manifest.json">
+    <link rel="manifest" href="manifest.json">
     <meta name="theme-color" content="#0038a8">
     <style>
-        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Roboto, Arial, sans-serif; }
         body { background-color: #eef2f6; color: #1e293b; padding-bottom: 85px; user-select: none; }
-        
-        /* TÈT BLE MODÈN */
-        .app-header {
-            background: linear-gradient(135deg, #0038a8 0%, #002366 100%);
-            color: white;
-            text-align: center;
-            padding: 20px 15px;
-            border-bottom-left-radius: 22px;
-            border-bottom-right-radius: 22px;
-            box-shadow: 0 4px 12px rgba(0, 56, 168, 0.25);
-        }
-        .app-header h1 { font-size: 20px; font-weight: 800; letter-spacing: 0.5px; }
+        .app-header { background: linear-gradient(135deg, #0038a8 0%, #002366 100%); color: white; text-align: center; padding: 20px 15px; border-bottom-left-radius: 22px; border-bottom-right-radius: 22px; box-shadow: 0 4px 12px rgba(0, 56, 168, 0.25); }
+        .app-header h1 { font-size: 20px; font-weight: 800; }
         .app-header p { font-size: 12px; color: #cbd5e1; margin-top: 3px; }
-        .vip-pill {
-            display: inline-block;
-            margin-top: 10px;
-            padding: 5px 14px;
-            border-radius: 20px;
-            font-size: 12px;
-            font-weight: 700;
-            background: #f59e0b;
-            color: #111827;
-        }
+        .vip-pill { display: inline-block; margin-top: 10px; padding: 6px 14px; border-radius: 20px; font-size: 12px; font-weight: 700; background: #f59e0b; color: #111827; cursor: pointer; }
         .vip-pill.active { background: #10b981; color: white; }
-
-        /* KAT BLAN AK BÒDI KOULÈ */
         .container { max-width: 500px; margin: 0 auto; padding: 14px; }
-        .card {
-            background: white;
-            border-radius: 16px;
-            padding: 16px;
-            margin-bottom: 14px;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
-            border-left: 5px solid #0038a8;
-        }
+        .card { background: white; border-radius: 16px; padding: 16px; margin-bottom: 14px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); border-left: 5px solid #0038a8; }
         .card.red { border-left-color: #d21034; }
         .card.green { border-left-color: #059669; }
         .card.gold { border-left-color: #f59e0b; }
-
-        .card-title { font-size: 16px; font-weight: 800; color: #0f172a; margin-bottom: 6px; display: flex; align-items: center; gap: 8px; }
+        .card-title { font-size: 16px; font-weight: 800; color: #0f172a; margin-bottom: 6px; }
         .card-desc { font-size: 12.5px; color: #475569; line-height: 1.4; margin-bottom: 12px; }
-
-        /* BOUTON YO */
-        .btn-blue {
-            width: 100%;
-            background: #0038a8;
-            color: white;
-            border: none;
-            padding: 12px;
-            border-radius: 10px;
-            font-size: 13.5px;
-            font-weight: 700;
-            cursor: pointer;
-        }
+        .btn-blue { width: 100%; background: #0038a8; color: white; border: none; padding: 12px; border-radius: 10px; font-size: 13.5px; font-weight: 700; cursor: pointer; }
         .btn-green { background: #059669; color: white; border: none; padding: 11px; border-radius: 10px; font-weight: 700; width: 100%; cursor: pointer; }
-        
-        /* BOUTON WOUJ SERI NS4 YO */
+        .btn-gold { background: #f59e0b; color: #111827; border: none; padding: 11px; border-radius: 10px; font-weight: 800; width: 100%; margin-top: 8px; cursor: pointer; }
         .series-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 8px; }
-        .btn-serie {
-            background: #d21034;
-            color: white;
-            border: none;
-            padding: 10px 4px;
-            border-radius: 8px;
-            font-weight: 800;
-            font-size: 13px;
-            cursor: pointer;
-            box-shadow: 0 2px 4px rgba(210, 16, 52, 0.3);
-        }
-
-        /* BANYÈ PIBLISITE */
-        .ad-box {
-            background: linear-gradient(90deg, #4f46e5, #7c3aed);
-            color: white;
-            padding: 12px;
-            border-radius: 14px;
-            margin-bottom: 14px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            font-size: 12px;
-        }
+        .btn-serie { background: #d21034; color: white; border: none; padding: 11px 4px; border-radius: 8px; font-weight: 800; font-size: 13px; cursor: pointer; }
+        .ad-box { background: linear-gradient(90deg, #4f46e5, #7c3aed); color: white; padding: 12px; border-radius: 14px; margin-bottom: 14px; display: flex; justify-content: space-between; align-items: center; font-size: 12px; }
         .ad-btn { background: white; color: #4f46e5; border: none; padding: 6px 10px; border-radius: 8px; font-weight: 800; font-size: 11px; cursor: pointer; }
-
-        /* MENI ANBA EKRAN AN */
-        .bottom-nav {
-            position: fixed;
-            bottom: 0; left: 0; right: 0;
-            background: white;
-            display: flex;
-            justify-content: space-around;
-            padding: 10px 5px;
-            border-top: 1px solid #e2e8f0;
-            box-shadow: 0 -2px 10px rgba(0,0,0,0.05);
-            z-index: 50;
-        }
-        .nav-item {
-            background: none; border: none;
-            font-size: 11px; font-weight: 700; color: #64748b;
-            display: flex; flex-direction: column; align-items: center; gap: 3px;
-            cursor: pointer;
-        }
+        .bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; background: white; display: flex; justify-content: space-around; padding: 10px 5px; border-top: 1px solid #e2e8f0; z-index: 50; }
+        .nav-item { background: none; border: none; font-size: 11px; font-weight: 700; color: #64748b; display: flex; flex-direction: column; align-items: center; gap: 3px; cursor: pointer; }
         .nav-item.active { color: #0038a8; }
         .nav-icon { font-size: 18px; }
-
         .tab-page { display: none; }
         .tab-page.active { display: block; }
     </style>
 </head>
 <body>
-
-    <script>
-        const MON_NUMERO_NATCASH = "50930000000"; // Mete vrè nimewo Natcash ou la
-        const MON_WHATSAPP = "50930000000";       // Mete vrè nimewo WhatsApp ou la
-        const QR_CODE_URL = "https://qrserver.com";
-    </script>
-
-    <!-- TÈT APLIKASYON AN (MENM JAN AK MODEL LA) -->
     <header class="app-header">
         <h1>🇭🇹 BAC & UEH PREP</h1>
         <p>Évaluations MENFP, Concours UEH & Bourses</p>
@@ -136,30 +46,20 @@
     </header>
 
     <div class="container">
-
-        <!-- BANYÈ PIBLISITE (POU KONT GRATIS YO) -->
         <div id="ad-banner" class="ad-box">
-            <div>
-                <strong>📢 Piblisite :</strong> Kou Anglè & Enfòmatik an liy!<br>
-                <span style="font-size:11px; opacity:0.9;">Enskri kounye a ak 20% rabè.</span>
-            </div>
+            <div><strong>📢 Piblisite :</strong> Kou Anglè & Enfòmatik an liy!<br><span style="font-size:11px;">Enskri kounye a ak 20% rabè.</span></div>
             <button class="ad-btn" onclick="switchPage('page-vip', document.getElementById('nav-vip'))">Retire Pub</button>
         </div>
-                <!-- ================= PAJ 1 : ACCUEIL (MENM JAN AK MODEL LA) ================= -->
+
+        <!-- PAJ 1 : ACCUEIL -->
         <div id="page-accueil" class="tab-page active">
-            
-            <!-- KAT IDANTITE ELÈV LA -->
             <div class="card">
-                <div style="font-size:13px; margin-bottom:4px;">
-                    👤 <strong>Idantite :</strong> <span id="user-name-display">Elèv NS4</span> (<span id="user-pts-display">0</span> pts)
-                </div>
-                <div style="font-size:13px; margin-bottom:12px;">
-                    🏫 <strong>Lekòl :</strong> <span id="user-school-display">Lycée / Collège d'Haïti</span>
-                </div>
+                <div style="font-size:13px; margin-bottom:4px;">👤 <strong>Idantite :</strong> <span id="user-name-display">Elèv NS4</span> (<span id="user-pts-display">0</span> pts)</div>
+                <div style="font-size:13px; margin-bottom:12px;">🏫 <strong>Lekòl :</strong> <span id="user-school-display">Lycée / Collège d'Haïti</span></div>
                 <button class="btn-blue" onclick="editProfile()">✏️ Modifye Non m & Lekòl mwen</button>
+                <button class="btn-gold" onclick="openClassementModal()">🏆 Wè Klasman Nasyonal & Lekòl mwen</button>
             </div>
 
-            <!-- KAT NS4 - BACCALAURÉAT (MENFP) -->
             <div class="card red">
                 <div class="card-title">🎓 NS4 - Baccalauréat (MENFP)</div>
                 <div class="card-desc">Chwazi Seri ofisyèl ou a pou jwenn rezime kou yo ak egzamen pase (15 ane) :</div>
@@ -171,22 +71,19 @@
                 </div>
             </div>
 
-            <!-- KAT CONCOURS UNIVERSITÉ (UEH) -->
             <div class="card green">
                 <div class="card-title">🏛️ Concours Université (UEH)</div>
-                <div class="card-desc">Preparasyon pa fakilte : FMP (Medsin), FDS (Syans), FDSE (Dwa/Ekonomi), FASCH, FAMV...</div>
+                <div class="card-desc">Preparasyon pa fakilte : FMP, FDS, FDSE, FASCH, FAMV...</div>
                 <button class="btn-blue" onclick="openUehModal()">Matières & Examens Concours UEH</button>
             </div>
 
-            <!-- KAT BOURSES D'ÉTUDES -->
             <div class="card gold">
                 <div class="card-title">🌍 Bourses d'Études (Haïti & Étranger)</div>
-                <div class="card-desc">Aktyalite sou bous etid pou bachelye ayisyen (Kanada, Lafrans, Brezil, Taywann, Ayiti) + Pwogram Ambassadeur.</div>
+                <div class="card-desc">Aktyalite sou bous etid pou bachelye ayisyen + Pwogram Ambassadeur.</div>
                 <button class="btn-blue" onclick="openBoursesModal()">Wè Bous Disponib yo & Kado VIP</button>
             </div>
         </div>
-
-        <!-- ================= PAJ 2 : OTO-EVALYASYON & QUIZ ================= -->
+                <!-- PAJ 2 : QUIZ & KALKILATRIS BAC -->
         <div id="page-quiz" class="tab-page">
             <div class="card">
                 <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
@@ -206,7 +103,6 @@
                 </div>
             </div>
 
-            <!-- KALKILATRIS MWAYÈN BAC -->
             <div class="card green">
                 <div class="card-title">🧮 Kalkilatris Mwayèn Bac (MENFP)</div>
                 <p class="card-desc">Antre nòt ou estime yo sou 1000 pou wè si w ap admis :</p>
@@ -221,7 +117,7 @@
             </div>
         </div>
 
-        <!-- ================= PAJ 3 : ABÒNMAN VIP (100 GDS NATCASH) ================= -->
+        <!-- PAJ 3 : ABÒNMAN VIP NATCASH -->
         <div id="page-vip" class="tab-page">
             <div class="card gold">
                 <div class="card-title">👑 Abònman VIP (Debloke Tout Bagay)</div>
@@ -249,7 +145,7 @@
                     <p style="font-size:12px; font-weight:800; margin-bottom:6px;">1. Voye kòb la pa Natcash :</p>
                     <img id="qr-natcash" src="" style="width:110px; height:110px; margin:0 auto 8px; display:block; border-radius:8px; border:1px solid #cbd5e1;">
                     <div style="font-size:15px; font-weight:900; color:#0038a8; margin-bottom:6px;" id="nat-num-text">509 3000-0000</div>
-                    <button onclick="copyNat()" style="background:#e2e8f0; border:none; padding:5px 12px; border-radius:6px; font-size:11px; font-weight:700;">Kopye Nimewo Natcash</button>
+                    <button onclick="copyNat()" style="background:#e2e8f0; border:none; padding:5px 12px; border-radius:6px; font-size:11px; font-weight:700; cursor:pointer;">Kopye Nimewo Natcash</button>
                 </div>
 
                 <button class="btn-green" style="margin-bottom:12px;" onclick="sendWaProof()">📲 2. Voye Prèv Natcash + ID sou WhatsApp</button>
@@ -258,23 +154,36 @@
                     <label style="font-size:12px; font-weight:800; display:block; margin-bottom:5px;">3. Antre Kòd Deblokaj inik ou a :</label>
                     <div style="display:flex; gap:6px;">
                         <input type="text" id="vip-input" placeholder="Ex: M1-8492-X9K4" style="flex:1; padding:10px; border:1px solid #cbd5e1; border-radius:8px; font-weight:800; text-transform:uppercase;">
-                        <button onclick="checkVipCode()" style="background:#0038a8; color:white; border:none; padding:0 16px; border-radius:8px; font-weight:800;">Aktive</button>
+                        <button onclick="checkVipCode()" style="background:#0038a8; color:white; border:none; padding:0 16px; border-radius:8px; font-weight:800; cursor:pointer;">Aktive</button>
                     </div>
                 </div>
             </div>
         </div>
-
     </div>
-        </script>
-        <script src="series-menfp.js"></script>
+
+    <!-- FENÈT POPUP POU LI KOU, EGZAMEN, UEH AK BOUS -->
+    <div id="info-modal" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.75); z-index:100; padding:16px; align-items:center; justify-content:center;">
+        <div style="background:white; border-radius:16px; max-width:460px; width:100%; padding:18px; max-height:85vh; overflow-y:auto;">
+            <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid #e2e8f0; padding-bottom:10px; margin-bottom:12px;">
+                <h3 id="modal-title" style="font-size:16px; font-weight:800; color:#0038a8;">Tit</h3>
+                <button onclick="closeModal()" style="background:none; border:none; font-size:24px; font-weight:800; color:#64748b; cursor:pointer;">&times;</button>
+            </div>
+            <div id="modal-body" style="font-size:13px; line-height:1.5; color:#334155;"></div>
+            <button class="btn-blue" style="margin-top:14px;" onclick="closeModal()">Fèmen</button>
+        </div>
+    </div>
+
+    <!-- MENI ANBA EKRAN AN -->
+    <nav class="bottom-nav">
+        <button class="nav-item active" onclick="switchPage('page-accueil', this)"><span class="nav-icon">🏠</span>Accueil</button>
+        <button class="nav-item" onclick="switchPage('page-quiz', this)"><span class="nav-icon">🏆</span>Quiz & Bac</button>
+        <button id="nav-vip" class="nav-item" onclick="switchPage('page-vip', this)"><span class="nav-icon">🟠</span>Abonnement (100 Gds)</button>
+    </nav>
+
+    <!-- KONEKSYON AK TOUT MOTÈ JAVASCRIPT YO -->
+    <script src="app.js"></script>
+    <script src="series-menfp.js"></script>
     <script src="examens-15ans.js"></script>
     <script src="classement.js"></script>
-    <script>
-      if ('serviceWorker' in navigator) {
-        navigator.serviceWorker.register('./sw.js');
-      }
-    </script>
 </body>
 </html>
-
-
