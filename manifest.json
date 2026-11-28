@@ -1,0 +1,16 @@
+{
+  "name": "Bac & UEH Prep - Ayiti",
+  "short_name": "Bac & UEH",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0038a8",
+  "theme_color": "#0038a8",
+  "description": "Preparasyon NS4 MENFP, Egzamen 15 ane, Konkou UEH ak Bous Etid.",
+  "icons": [
+    {
+      "src": "https://flaticon.com",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
