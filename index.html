@@ -263,24 +263,9 @@
         </div>
 
     </div>
-            // 6. NAVIGASYON & FENÈT
-        function switchPage(pageId, btn) {
-            document.querySelectorAll('.tab-page').forEach(p => p.classList.remove('active'));
-            document.getElementById(pageId).classList.add('active');
-            document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
-            btn.classList.add('active');
-        }
-
-        function showModal(title, bodyHtml) {
-            document.getElementById('modal-title').innerText = title;
-            document.getElementById('modal-body').innerHTML = bodyHtml;
-            document.getElementById('info-modal').style.display = 'flex';
-        }
-
-        function closeModal() {
-            document.getElementById('info-modal').style.display = 'none';
-        }
-    </script>
-        <script src="series-menfp.js"></script>
+        </script>
+    <script src="series-menfp.js"></script>
+    <script src="classement.js"></script>
 </body>
 </html>
+
