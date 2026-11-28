@@ -57,7 +57,6 @@
                 <div style="font-size:13px; margin-bottom:4px;">👤 <strong>Idantite :</strong> <span id="user-name-display">Elèv NS4</span> (<span id="user-pts-display">0</span> pts)</div>
                 <div style="font-size:13px; margin-bottom:12px;">🏫 <strong>Lekòl :</strong> <span id="user-school-display">Lycée / Collège d'Haïti</span></div>
                 <button class="btn-blue" onclick="editProfile()">✏️ Modifye Non m & Lekòl mwen</button>
-                <button class="btn-gold" onclick="openClassementModal()">🏆 Wè Klasman Nasyonal & Lekòl mwen</button>
             </div>
 
             <div class="card red">
@@ -117,7 +116,7 @@
             </div>
         </div>
 
-        <!-- PAJ 3 : ABÒNMAN VIP NATCASH -->
+        <!-- PAJ 3 : ABÒNMAN VIP NATCASH (509 4240-2215) -->
         <div id="page-vip" class="tab-page">
             <div class="card gold">
                 <div class="card-title">👑 Abònman VIP (Debloke Tout Bagay)</div>
@@ -140,11 +139,13 @@
                         <div style="font-size:11px; color:#64748b;">365 Jou</div>
                     </div>
                 </div>
+
                 <div style="background:#f8fafc; padding:14px; border-radius:10px; text-align:center; margin-bottom:12px; border:1px solid #e2e8f0;">
                     <p style="font-size:12px; font-weight:800; margin-bottom:6px;">1. Voye kòb la pa Natcash :</p>
                     <div style="font-size:20px; font-weight:900; color:#0038a8; margin:8px 0; letter-spacing:1px;" id="nat-num-text">509 4240-2215</div>
                     <button onclick="copyNat()" style="background:#e2e8f0; border:none; padding:6px 14px; border-radius:6px; font-size:12px; font-weight:700; cursor:pointer;">📋 Kopye Nimewo Natcash</button>
                 </div>
+
                 <button class="btn-green" style="margin-bottom:12px;" onclick="sendWaProof()">📲 2. Voye Prèv Natcash + ID sou WhatsApp</button>
 
                 <div style="border-top:1px solid #e2e8f0; padding-top:10px;">
@@ -158,7 +159,7 @@
         </div>
     </div>
 
-    <!-- FENÈT POPUP POU LI KOU, EGZAMEN, UEH AK BOUS -->
+    <!-- FENÈT POPUP -->
     <div id="info-modal" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.75); z-index:100; padding:16px; align-items:center; justify-content:center;">
         <div style="background:white; border-radius:16px; max-width:460px; width:100%; padding:18px; max-height:85vh; overflow-y:auto;">
             <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid #e2e8f0; padding-bottom:10px; margin-bottom:12px;">
@@ -176,88 +177,7 @@
         <button class="nav-item" onclick="switchPage('page-quiz', this)"><span class="nav-icon">🏆</span>Quiz & Bac</button>
         <button id="nav-vip" class="nav-item" onclick="switchPage('page-vip', this)"><span class="nav-icon">🟠</span>Abonnement (100 Gds)</button>
     </nav>
-
-    <!-- KONEKSYON AK TOUT MOTÈ JAVASCRIPT YO -->
-    <script>
-        const NATCASH_NUM = "50930000000";
-        const WA_NUM = "50930000000";
-        const SALT = "AYITI_NS4_UEH_2026_GOLD";
-
-        let devId = localStorage.getItem('student_device_id');
-        if (!devId) {
-            devId = "HT-" + Math.floor(1000 + Math.random() * 9000);
-            localStorage.setItem('student_device_id', devId);
-        }
-
-        function isVip() {
-            const exp = localStorage.getItem('vip_expiry');
-            return exp && (new Date().getTime() < parseInt(exp));
-        }
-
-        function loadProfile() {
-            document.getElementById('user-name-display').innerText = localStorage.getItem('st_name') || "Elèv NS4";
-            document.getElementById('user-school-display').innerText = localStorage.getItem('st_school') || "Lycée / Collège d'Haïti";
-            document.getElementById('user-pts-display').innerText = localStorage.getItem('st_pts') || "0";
-            if(document.getElementById('dev-id-text')) document.getElementById('dev-id-text').innerText = devId;
-            if(document.getElementById('nat-num-text')) document.getElementById('nat-num-text').innerText = NATCASH_NUM;
-            if(document.getElementById('qr-natcash')) document.getElementById('qr-natcash').src = "https://qrserver.com:" + NATCASH_NUM;
-            if (isVip()) {
-                document.getElementById('vip-status-pill').innerText = "Kont VIP Aktif ⭐ (" + devId + ")";
-                document.getElementById('vip-status-pill').classList.add('active');
-                document.getElementById('ad-banner').style.display = 'none';
-            }
-        }
-        loadProfile();
-
-        function editProfile() {
-            const n = prompt("Non ak Siyati w :", localStorage.getItem('st_name') || "");
-            if (n) localStorage.setItem('st_name', n);
-            const s = prompt("Non Lekòl ou :", localStorage.getItem('st_school') || "");
-            if (s) localStorage.setItem('st_school', s);
-            loadProfile();
-        }
-
-        function switchPage(pageId, btn) {
-            document.querySelectorAll('.tab-page').forEach(p => p.classList.remove('active'));
-            document.getElementById(pageId).classList.add('active');
-            document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
-            if (btn) btn.classList.add('active');
-        }
-
-        function showModal(title, html) {
-            document.getElementById('modal-title').innerText = title;
-            document.getElementById('modal-body').innerHTML = html;
-            document.getElementById('info-modal').style.display = 'flex';
-        }
-        function closeModal() { document.getElementById('info-modal').style.display = 'none'; }
-
-        function checkVipCode() {
-            const code = document.getElementById('vip-input').value.trim().toUpperCase();
-            const check = (plan) => {
-                const raw = devId + "-" + plan + "-" + SALT;
-                let h = 0;
-                for (let i = 0; i < raw.length; i++) { h = ((h << 5) - h) + raw.charCodeAt(i); h |= 0; }
-                return plan + "-" + devId.replace('HT-', '') + "-" + Math.abs(h).toString(36).toUpperCase().padStart(6, 'X').slice(0, 6);
-            };
-            let days = (code === check("M1")) ? 30 : ((code === check("Y1")) ? 365 : 0);
-            if (days > 0) {
-                localStorage.setItem('vip_expiry', new Date().getTime() + (days * 86400000));
-                alert("🎉 Kont VIP aktive pou " + days + " jou !");
-                loadProfile();
-            } else { alert("❌ Kòd pa bon pou aparèy " + devId); }
-        }
-
-        function copyNat() { navigator.clipboard.writeText(NATCASH_NUM); alert("Kopye : " + NATCASH_NUM); }
-        function sendWaProof() {
-            window.open("https://wa.me" + WA_NUM + "?text=" + encodeURIComponent("Bonjou ! Mwen peye Natcash.\nID : " + devId), '_blank');
-        }
-    </script>
-    <script src="series-menfp.js"></script>
-    <script src="examens-15ans.js"></script>
-    <script src="classement.js"></script>
-</body>
-</html>
-    <script>
+        <script>
         const NATCASH_NUM = "50942402215";
         const WA_NUM      = "50942402215";
         const SALT        = "AYITI_NS4_UEH_2026_GOLD";
@@ -278,10 +198,6 @@
             document.getElementById('user-school-display').innerText = localStorage.getItem('st_school') || "Lycée / Collège d'Haïti";
             document.getElementById('user-pts-display').innerText = localStorage.getItem('st_pts') || "0";
             if (document.getElementById('dev-id-text')) document.getElementById('dev-id-text').innerText = devId;
-            if (document.getElementById('nat-num-text')) document.getElementById('nat-num-text').innerText = "509 4240-2215";
-            if (document.getElementById('qr-natcash')) {
-                document.getElementById('qr-natcash').src = "https://qrserver.com";
-            }
             if (isVip()) {
                 document.getElementById('vip-status-pill').innerText = "Kont VIP Aktif ⭐ (" + devId + ")";
                 document.getElementById('vip-status-pill').classList.add('active');
@@ -317,11 +233,8 @@
                         <div style="background:#f8fafc; padding:10px; border-radius:8px; margin-bottom:8px; border-left:4px solid #0038a8;"><strong>FMP (Medsin & Famasi) :</strong> Byoloji, Chimi, Fizik, Kilti Jeneral.</div>
                         <div style="background:#f8fafc; padding:10px; border-radius:8px; margin-bottom:8px; border-left:4px solid #059669;"><strong>FDS (Fakilte Syans) :</strong> Matematik, Fizik, Chimi.</div>
                         <div style="background:#f8fafc; padding:10px; border-radius:8px; margin-bottom:10px; border-left:4px solid #d21034;"><strong>FDSE (Dwa & Ekonomi) :</strong> Kilti Jeneral, Fransè, Matematik.</div>`;
-            if (!isVip()) {
-                html += `<button class="btn-blue" onclick="closeModal(); switchPage('page-vip', document.getElementById('nav-vip'))">🔒 Pase VIP (100 Gds) pou Egzamen Konkou UEH yo</button>`;
-            } else {
-                html += `<div style="background:#ecfdf5; color:#047857; padding:10px; border-radius:8px; font-weight:700;">✅ Aksè VIP Aktif : Tout sijè konkou UEH yo ouvè !</div>`;
-            }
+            if (!isVip()) html += `<button class="btn-blue" onclick="closeModal(); switchPage('page-vip', document.getElementById('nav-vip'))">🔒 Pase VIP (100 Gds) pou Egzamen Konkou UEH yo</button>`;
+            else html += `<div style="background:#ecfdf5; color:#047857; padding:10px; border-radius:8px; font-weight:700;">✅ Aksè VIP Aktif : Tout sijè konkou UEH yo ouvè !</div>`;
             showModal("🏛️ Concours Université (UEH)", html);
         }
 
@@ -335,7 +248,8 @@
                           <div><strong>🇭🇹 Bous Lokal Ayiti :</strong> Pwogram bous MENFP ak inivèsite prive yo.</div>`;
             showModal("🌍 Bourses & Ambassadeur", html);
         }
-                function checkVipCode() {
+
+        function checkVipCode() {
             const code = document.getElementById('vip-input').value.trim().toUpperCase();
             const check = (plan) => {
                 const raw = devId + "-" + plan + "-" + SALT;
@@ -392,7 +306,5 @@
     <script src="series-menfp.js"></script>
     <script src="examens-15ans.js"></script>
     <script src="classement.js"></script>
-</body>
-</html>
 </body>
 </html>
