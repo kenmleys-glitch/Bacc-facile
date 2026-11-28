@@ -338,5 +338,64 @@
                           <div><strong>🇭🇹 Bous Lokal Ayiti :</strong> Pwogram bous MENFP ak inivèsite prive yo.</div>`;
             showModal("🌍 Bourses & Ambassadeur", html);
         }
+                function checkVipCode() {
+            const code = document.getElementById('vip-input').value.trim().toUpperCase();
+            const check = (plan) => {
+                const raw = devId + "-" + plan + "-" + SALT;
+                let h = 0;
+                for (let i = 0; i < raw.length; i++) { h = ((h << 5) - h) + raw.charCodeAt(i); h |= 0; }
+                return plan + "-" + devId.replace('HT-', '') + "-" + Math.abs(h).toString(36).toUpperCase().padStart(6, 'X').slice(0, 6);
+            };
+            let days = (code === check("M1")) ? 30 : ((code === check("Y1")) ? 365 : 0);
+            if (days > 0) {
+                localStorage.setItem('vip_expiry', new Date().getTime() + (days * 86400000));
+                alert("🎉 Felisitasyon ! Kont VIP aktive pou " + days + " jou !");
+                loadProfile();
+            } else { alert("❌ Kòd sa a pa bon pou aparèy " + devId); }
+        }
+
+        function copyNat() { navigator.clipboard.writeText(NATCASH_NUM); alert("Nimewo Natcash kopye : 509 4240-2215"); }
+        function sendWaProof() {
+            const msg = encodeURIComponent("Bonjou ! Mwen fèk peye pa Natcash sou 42402215 pou Bac & UEH Prep.\nID Aparèy mwen : " + devId + "\nMen prèv peman an :");
+            window.open("https://wa.me" + WA_NUM + "?text=" + msg, '_blank');
+        }
+
+        const questions = [
+            { q: "Ki otè ki ekri : « Je pense, donc je suis » ?", opts: ["Freud", "Descartes", "Rousseau"], a: 1 },
+            { q: "Derive f(x) = ln(3x) se :", opts: ["1/x", "3/x", "1/3x"], a: 0 },
+            { q: "Dat okipasyon amerikèn nan an Ayiti :", opts: ["1803", "1915", "1986"], a: 1 },
+            { q: "Ane kreyasyon UEH :", opts: ["1944", "1804", "1987"], a: 0 },
+            { q: "Inite entènasyonal fòs nan Fizik :", opts: ["Joule", "Newton", "Watt"], a: 1 }
+        ];
+        let qIdx = 0, qScore = 0;
+        function startQuiz() { qIdx = 0; qScore = 0; document.getElementById('quiz-start').style.display = 'none'; document.getElementById('quiz-box').style.display = 'block'; renderQ(); }
+        function renderQ() {
+            const item = questions[qIdx];
+            document.getElementById('q-progress').innerText = "Kesyon " + (qIdx + 1) + " / " + questions.length;
+            document.getElementById('q-text').innerText = item.q;
+            document.getElementById('q-fb').style.display = 'none';
+            document.getElementById('q-next').style.display = 'none';
+            const div = document.getElementById('q-opts'); div.innerHTML = "";
+            item.opts.forEach((o, i) => { div.innerHTML += `<button onclick="ansQ(${i})" style="width:100%; text-align:left; padding:10px; margin-bottom:6px; border:1px solid #cbd5e1; border-radius:8px; background:#f8fafc; font-weight:700;">${o}</button>`; });
+        }
+        function ansQ(i) {
+            const item = questions[qIdx], fb = document.getElementById('q-fb'); fb.style.display = 'block';
+            if (i === item.a) { qScore++; fb.style.background = "#dcfce7"; fb.style.color = "#166534"; fb.innerText = "✅ Bon repons ! (+20 pts)"; localStorage.setItem('st_pts', parseInt(localStorage.getItem('st_pts') || "0") + 20); loadProfile(); }
+            else { fb.style.background = "#fee2e2"; fb.style.color = "#991b1b"; fb.innerText = "❌ Move repons ! Bon repons : " + item.opts[item.a]; }
+            document.getElementById('q-next').style.display = 'block';
+        }
+        function nextQ() { qIdx++; if (qIdx < questions.length) renderQ(); else { alert("🎉 Quiz fini ! Nòt : " + qScore + "/" + questions.length); document.getElementById('quiz-start').style.display = 'block'; document.getElementById('quiz-box').style.display = 'none'; } }
+        function calcBac() {
+            const tot = (parseFloat(document.getElementById('n1').value)||0) + (parseFloat(document.getElementById('n2').value)||0) + (parseFloat(document.getElementById('n3').value)||0) + (parseFloat(document.getElementById('n4').value)||0);
+            const r = document.getElementById('bac-res'); r.style.display = 'block';
+            if (tot >= 500) { r.style.background = "#dcfce7"; r.style.color = "#166534"; r.innerText = "🎉 Total : " + tot + "/1000 — OU ADMIS !"; }
+            else { r.style.background = "#fef3c7"; r.style.color = "#92400e"; r.innerText = "⚠️ Total : " + tot + "/1000 — Ou manke " + (500-tot) + " pwen."; }
+        }
+    </script>
+    <script src="series-menfp.js"></script>
+    <script src="examens-15ans.js"></script>
+    <script src="classement.js"></script>
+</body>
+</html>
 </body>
 </html>
