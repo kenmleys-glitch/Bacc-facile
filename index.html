@@ -226,10 +226,25 @@ function openSerie(s) {
 function showMat(s) {
   document.getElementById('vip-box').innerHTML = '<div style="background:#f8fafc;border:1px solid #cbd5e1;padding:10px;border-radius:8px;margin-top:6px;"><h4 style="color:#059669;margin-bottom:6px;">📚 Fòmil & Rezime Kle — Seri ' + s + '</h4><p><strong>• Matematik :</strong> Fonksyon ln(x), Ekspoansyèl e^x, Entegral, Nonm Konplèks (z = a + bi).</p><p style="margin-top:4px;"><strong>• Fizik / Chimi :</strong> Lwa Newton (F=ma), Endiksyon mayetik, pH = -log[H3O+], Alkan/Alkèn.</p><p style="margin-top:4px;"><strong>• SVT / Ekonomi :</strong> Jenetik (ADN/ARN), Sistèm nève, PIB, Enflasyon ak Chomaj an Ayiti.</p></div>';
 }
-
 function showExam(s) {
-  document.getElementById('vip-box').innerHTML = '<div style="background:#f8fafc;border:1px solid #cbd5e1;padding:10px;border-radius:8px;margin-top:6px;"><h4 style="color:#0038a8;margin-bottom:6px;">📝 Egzamen MENFP & Korije — Seri ' + s + '</h4><p><strong>1. Egzamen 2024 (Matematik) :</strong> Rezoud nan ℝ : e^(2x) - 3e^x + 2 = 0.<br><em style="color:#059669;">✔ Korije : Poze X = e^x → X=1 (x=0) oswa X=2 (x=ln 2).</em></p><p style="margin-top:6px;"><strong>2. Egzamen 2023 (Filozofi) :</strong> "Èske libète vle di fè tout sa w vle ?"<br><em style="color:#059669;">✔ Plan : I. Libète kòm endepandans | II. Limit lalwa ak rezon (Kant/Rousseau).</em></p></div>';
-            }
+  let h = '<div style="background:#f8fafc;border:1px solid #94a3b8;padding:10px;border-radius:8px;margin-top:6px;">';
+  h += '<h4 style="color:#0038a8;margin-bottom:8px;">📄 Egzamen Ofisyèl MENFP 2024 — Seri ' + s + '</h4>';
+
+  h += '<p style="margin-bottom:6px;"><strong>1. Matematik (Aljèb - 6 pts) :</strong><br>Rezoud nan ℂ : z² - 4z + 8 = 0, epi ekri solisyon yo sou fòm trigonomètrik.</p>';
+  h += '<button onclick="document.getElementById(\'k1\').style.display=\'block\'" style="background:#059669;color:#fff;border:none;padding:5px 10px;border-radius:5px;margin-bottom:8px;">Wè Koreksyon</button>';
+  h += '<div id="k1" style="display:none;background:#ecfdf5;padding:8px;border-radius:5px;margin-bottom:10px;font-size:13px;"><strong>✔ Korije :</strong> Δ = -16 = (4i)². Solisyon : z₁ = 2 - 2i ak z₂ = 2 + 2i. Modil = 2√2, Agiman = -π/4.</div>';
+
+  h += '<p style="margin-bottom:6px;"><strong>2. Matematik (Fonksyon - 8 pts) :</strong><br>Soit f(x) = (2x - 1) / (x - 1). Kalkile limit f(x) nan +∞ epi jwenn derive f\'(x).</p>';
+  h += '<button onclick="document.getElementById(\'k2\').style.display=\'block\'" style="background:#059669;color:#fff;border:none;padding:5px 10px;border-radius:5px;margin-bottom:8px;">Wè Koreksyon</button>';
+  h += '<div id="k2" style="display:none;background:#ecfdf5;padding:8px;border-radius:5px;margin-bottom:10px;font-size:13px;"><strong>✔ Korije :</strong> lim(x→+∞) f(x) = 2. Derive : f\'(x) = -1 / (x - 1)² (toujou dekwasan).</div>';
+
+  h += '<p style="margin-bottom:6px;"><strong>3. Filozofi (Disètasyon) :</strong><br>"Èske libète vle di fè tout sa w vle ?"</p>';
+  h += '<button onclick="document.getElementById(\'k3\').style.display=\'block\'" style="background:#059669;color:#fff;border:none;padding:5px 10px;border-radius:5px;">Wè Plan Koreksyon</button>';
+  h += '<div id="k3" style="display:none;background:#ecfdf5;padding:8px;border-radius:5px;margin-top:6px;font-size:13px;"><strong>✔ Plan :</strong> I. Libète kòm absans kontrent | II. Limit lalwa ak rezon (Kant / Rousseau) | III. Vrè libète se obeyi lalwa nou bay tèt nou.</div>';
+
+  h += '</div>';
+  document.getElementById('vip-box').innerHTML = h;
+}
             function openUeh(f) {
   let info = {
     FMP: "FMP (Medsin / Famasi) : Biyoloji selilè, Chimi òganik, Fizik medikal, Kilti jeneral.",
