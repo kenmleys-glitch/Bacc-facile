@@ -181,9 +181,85 @@
     </nav>
 
     <!-- KONEKSYON AK TOUT MOTÈ JAVASCRIPT YO -->
-    <script src="app.js"></script>
+    <script>
+        const NATCASH_NUM = "50930000000";
+        const WA_NUM = "50930000000";
+        const SALT = "AYITI_NS4_UEH_2026_GOLD";
+
+        let devId = localStorage.getItem('student_device_id');
+        if (!devId) {
+            devId = "HT-" + Math.floor(1000 + Math.random() * 9000);
+            localStorage.setItem('student_device_id', devId);
+        }
+
+        function isVip() {
+            const exp = localStorage.getItem('vip_expiry');
+            return exp && (new Date().getTime() < parseInt(exp));
+        }
+
+        function loadProfile() {
+            document.getElementById('user-name-display').innerText = localStorage.getItem('st_name') || "Elèv NS4";
+            document.getElementById('user-school-display').innerText = localStorage.getItem('st_school') || "Lycée / Collège d'Haïti";
+            document.getElementById('user-pts-display').innerText = localStorage.getItem('st_pts') || "0";
+            if(document.getElementById('dev-id-text')) document.getElementById('dev-id-text').innerText = devId;
+            if(document.getElementById('nat-num-text')) document.getElementById('nat-num-text').innerText = NATCASH_NUM;
+            if(document.getElementById('qr-natcash')) document.getElementById('qr-natcash').src = "https://qrserver.com:" + NATCASH_NUM;
+            if (isVip()) {
+                document.getElementById('vip-status-pill').innerText = "Kont VIP Aktif ⭐ (" + devId + ")";
+                document.getElementById('vip-status-pill').classList.add('active');
+                document.getElementById('ad-banner').style.display = 'none';
+            }
+        }
+        loadProfile();
+
+        function editProfile() {
+            const n = prompt("Non ak Siyati w :", localStorage.getItem('st_name') || "");
+            if (n) localStorage.setItem('st_name', n);
+            const s = prompt("Non Lekòl ou :", localStorage.getItem('st_school') || "");
+            if (s) localStorage.setItem('st_school', s);
+            loadProfile();
+        }
+
+        function switchPage(pageId, btn) {
+            document.querySelectorAll('.tab-page').forEach(p => p.classList.remove('active'));
+            document.getElementById(pageId).classList.add('active');
+            document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+            if (btn) btn.classList.add('active');
+        }
+
+        function showModal(title, html) {
+            document.getElementById('modal-title').innerText = title;
+            document.getElementById('modal-body').innerHTML = html;
+            document.getElementById('info-modal').style.display = 'flex';
+        }
+        function closeModal() { document.getElementById('info-modal').style.display = 'none'; }
+
+        function checkVipCode() {
+            const code = document.getElementById('vip-input').value.trim().toUpperCase();
+            const check = (plan) => {
+                const raw = devId + "-" + plan + "-" + SALT;
+                let h = 0;
+                for (let i = 0; i < raw.length; i++) { h = ((h << 5) - h) + raw.charCodeAt(i); h |= 0; }
+                return plan + "-" + devId.replace('HT-', '') + "-" + Math.abs(h).toString(36).toUpperCase().padStart(6, 'X').slice(0, 6);
+            };
+            let days = (code === check("M1")) ? 30 : ((code === check("Y1")) ? 365 : 0);
+            if (days > 0) {
+                localStorage.setItem('vip_expiry', new Date().getTime() + (days * 86400000));
+                alert("🎉 Kont VIP aktive pou " + days + " jou !");
+                loadProfile();
+            } else { alert("❌ Kòd pa bon pou aparèy " + devId); }
+        }
+
+        function copyNat() { navigator.clipboard.writeText(NATCASH_NUM); alert("Kopye : " + NATCASH_NUM); }
+        function sendWaProof() {
+            window.open("https://wa.me" + WA_NUM + "?text=" + encodeURIComponent("Bonjou ! Mwen peye Natcash.\nID : " + devId), '_blank');
+        }
+    </script>
     <script src="series-menfp.js"></script>
     <script src="examens-15ans.js"></script>
     <script src="classement.js"></script>
+</body>
+</html>
+
 </body>
 </html>
