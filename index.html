@@ -85,22 +85,32 @@
             </div>
         </div>
 
-        <!-- PAJ 3 : ABÒNMAN VIP NATCASH (42402215) -->
+        <!-- PAJ 3 : ABÒNMAN VIP NATCASH (100 GDS / 600 GDS) -->
         <div id="p-vip" class="page">
             <div class="card gold">
-                <h3>👑 Abònman VIP (100 Gds / Mwa)</h3>
+                <h3>👑 Abònman VIP (Debloke Tout Bagay)</h3>
                 <p style="font-size:12px; color:#475569; margin-top:4px;">Debloke tout rezime NS4, 15 ane egzamen MENFP ak korije, ak konkou UEH.</p>
                 <div style="margin:10px 0; background:#eff6ff; padding:10px; border-radius:8px; display:flex; justify-content:space-between; font-size:13px;">
                     <span>📱 ID Aparèy ou :</span><strong id="dev-id" style="color:#0038a8; font-family:monospace;">HT-0000</strong>
                 </div>
+                <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:10px; text-align:center;">
+                    <div style="border:2px solid #f59e0b; background:#fffbeb; padding:8px; border-radius:9px;">
+                        <div style="font-size:11px; font-weight:800; color:#b45309;">1 MWA (30 JOU)</div>
+                        <div style="font-size:17px; font-weight:900;">100 Gds</div>
+                    </div>
+                    <div style="border:2px solid #10b981; background:#ecfdf5; padding:8px; border-radius:9px;">
+                        <div style="font-size:11px; font-weight:800; color:#047857;">1 ANE (365 JOU)</div>
+                        <div style="font-size:17px; font-weight:900;">600 Gds</div>
+                    </div>
+                </div>
                 <div style="background:#f8fafc; border:1px solid #e2e8f0; padding:12px; border-radius:10px; text-align:center;">
-                    <p style="font-size:12px; font-weight:700;">1. Voye 100 Gds (1 Mwa) oswa 400 Gds (1 Ane) pa Natcash :</p>
+                    <p style="font-size:12px; font-weight:700;">1. Voye 100 Gds (30 Jou) oswa 600 Gds (365 Jou) pa Natcash :</p>
                     <p style="font-size:20px; font-weight:900; color:#0038a8; margin:6px 0;">509 4240-2215</p>
                     <button class="btn" style="background:#e2e8f0; color:#111; margin-top:2px;" onclick="copyNat()">📋 Kopye Nimewo Natcash</button>
                 </div>
                 <button class="btn btn-green" onclick="sendWa()">📲 2. Voye Prèv + ID sou WhatsApp</button>
                 <p style="font-size:12px; font-weight:700; margin-top:12px;">3. Antre Kòd VIP ou a :</p>
-                <input type="text" id="vip-code" placeholder="Ex: VIP-2190-XXXXX" style="text-transform:uppercase; font-weight:800;">
+                <input type="text" id="vip-code" placeholder="Ex: M1-5451-XXXXX" style="text-transform:uppercase; font-weight:800;">
                 <button class="btn" onclick="checkCode()">Aktive VIP</button>
             </div>
         </div>
@@ -126,12 +136,20 @@
         localStorage.setItem('dev_id', id);
         document.getElementById('dev-id').innerText = id;
 
-        function isVip() { return localStorage.getItem('is_vip') === '1'; }
+        function isVip() {
+            const exp = localStorage.getItem('vip_exp');
+            return exp && (new Date().getTime() < parseInt(exp));
+        }
+
         function upUi() {
             document.getElementById('u-name').innerText = localStorage.getItem('u_name') || "Elèv NS4";
             document.getElementById('u-school').innerText = localStorage.getItem('u_sch') || "Lycée / Collège d'Haïti";
             document.getElementById('u-pts').innerText = localStorage.getItem('u_pts') || "0";
-            if (isVip()) { document.getElementById('vip-pill').innerText = "Kont VIP Aktif ⭐ (" + id + ")"; document.getElementById('vip-pill').classList.add('vip'); }
+            if (isVip()) {
+                const daysLeft = Math.ceil((parseInt(localStorage.getItem('vip_exp')) - new Date().getTime()) / 86400000);
+                document.getElementById('vip-pill').innerText = "Kont VIP Aktif ⭐ (" + daysLeft + " jou rete)";
+                document.getElementById('vip-pill').classList.add('vip');
+            }
         }
         upUi();
 
@@ -148,21 +166,30 @@
             upUi();
         }
 
-        function makeCode(dev) {
-            let h = 0, raw = dev.trim().toUpperCase() + "-42402215";
+        function makeCode(dev, plan) {
+            let h = 0, raw = dev.trim().toUpperCase() + "-" + plan + "-42402215";
             for (let i = 0; i < raw.length; i++) { h = ((h << 5) - h) + raw.charCodeAt(i); h |= 0; }
-            return "VIP-" + dev.trim().toUpperCase().replace('HT-', '') + "-" + Math.abs(h).toString(36).toUpperCase().padStart(5, 'X').slice(0, 5);
+            return plan + "-" + dev.trim().toUpperCase().replace('HT-', '') + "-" + Math.abs(h).toString(36).toUpperCase().padStart(5, 'X').slice(0, 5);
         }
 
         function checkCode() {
             let c = document.getElementById('vip-code').value.trim().toUpperCase();
             if (c === "42402215") {
                 let target = prompt("🔐 ADMIN : Antre ID Aparèy Elèv la :", id);
-                if (target) prompt("Men Kòd VIP Elèv la (Kopye l) :", makeCode(target));
+                if (!target) return;
+                let isYear = confirm("Klike OK pou 600 Gds (365 Jou / 1 Ane)\nKlike Cancel pou 100 Gds (30 Jou / 1 Mwa)");
+                let plan = isYear ? "Y1" : "M1";
+                prompt("Men Kòd VIP (" + (isYear ? "600 Gds - 365 Jou" : "100 Gds - 30 Jou") + ") :", makeCode(target, plan));
                 return;
             }
-            if (c === makeCode(id)) { localStorage.setItem('is_vip', '1'); alert("🎉 Felisitasyon ! Kont VIP aktive !"); upUi(); }
-            else { alert("❌ Kòd pa bon pou aparèy " + id); }
+            let days = (c === makeCode(id, "M1")) ? 30 : ((c === makeCode(id, "Y1")) ? 365 : 0);
+            if (days > 0) {
+                localStorage.setItem('vip_exp', new Date().getTime() + (days * 86400000));
+                alert("🎉 Felisitasyon ! Kont VIP aktive pou " + days + " jou !");
+                upUi();
+            } else {
+                alert("❌ Kòd sa a pa bon pou aparèy " + id);
+            }
         }
 
         function copyNat() { navigator.clipboard.writeText("50942402215"); alert("Nimewo Natcash kopye : 509 4240-2215"); }
