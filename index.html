@@ -195,9 +195,10 @@
         function copyNat() { navigator.clipboard.writeText("50942402215"); alert("Nimewo Natcash kopye : 509 4240-2215"); }
         function sendWa() {
   var msg = "Bonjou ! Mwen peye pa Natcash sou 50942402215. ID Aparèy mwen : " + id;
-  window.location.href = "https://wa.me" + encodeURIComponent(msg);
+  var url = "https://whatsapp.com" + encodeURIComponent(msg);
+  window.location.href = url;
+  return false;
         }
-
         function openSerie(s) {
             let h = `<p style="background:#eff6ff; padding:8px; border-radius:8px; margin-bottom:8px;">🏛️ <strong>Pwogram Ofisyèl MENFP — Seri ${s}</strong></p>`;
             h += `<div style="border:1px solid #cbd5e1; padding:9px; border-radius:8px; margin-bottom:8px;"><strong>📖 Filozofi (Gratis) :</strong> Konsyans (Descartes) vs Enkonsyan (Freud). Sitasyon kle pou disètasyon.</div>`;
