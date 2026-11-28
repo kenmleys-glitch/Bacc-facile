@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="ht">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bac & UEH Prep - Ayiti</title>
+    <script src="https://tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cloudflare.com">
+    <script>
+        tailwind.config = { darkMode: 'class' }
+    </script>
+    <style>
+        .tab-content { display: none; }
+        .tab-content.active { display: block; }
+        .no-copy { user-select: none; -webkit-user-select: none; }
+    </style>
+</head>
+<body class="bg-gray-100 dark:bg-gray-900 text-gray-800 dark:text-gray-100 pb-24 transition-colors duration-200" oncontextmenu="return false;">
+
+    <!-- KONFIGIRASYON BIZNIS OU (CHANJE NIMEWO SA YO) -->
+    <script>
+        const MON_NUMERO_NATCASH = "50930000000"; 
+        const MON_WHATSAPP = "50930000000";       
+        const CODE_MENSUEL_100 = "VIP100";        
+        const CODE_ANNUEL_400  = "VIP400";        
+        const QR_CODE_NATCASH_URL = "https://qrserver.com";
+    </script>
+
+    <!-- HEADER -->
+    <header class="bg-blue-800 dark:bg-blue-950 text-white p-4 shadow-md sticky top-0 z-40">
+        <div class="max-w-3xl mx-auto flex justify-between items-center">
+            <div>
+                <h1 class="text-xl font-bold tracking-wide">🎓 Bac & UEH Prep</h1>
+                <p id="statut-badge" class="text-xs text-yellow-300 font-semibold">Vèsyon Gratis • Pase VIP</p>
+            </div>
+            <div class="flex items-center gap-2">
+                <button onclick="toggleDarkMode()" class="bg-blue-700 dark:bg-gray-800 p-2 rounded-full text-sm">
+                    <i id="dark-icon" class="fas fa-moon"></i>
+                </button>
+                <button onclick="openVipModal()" class="bg-amber-500 hover:bg-amber-600 text-gray-900 text-xs px-3 py-1.5 rounded-full font-bold shadow">
+                    👑 VIP
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-3xl mx-auto p-4">
+
+        <!-- BANYÈ PIBLISITE (POU ITILIZATÈ GRATIS YO) -->
+        <div id="ad-banner" class="bg-gradient-to-r from-indigo-600 to-purple-600 text-white p-3 rounded-xl shadow mb-4 flex justify-between items-center">
+            <div>
+                <span class="bg-white/20 text-[10px] uppercase px-1.5 py-0.5 rounded font-bold">Piblisite</span>
+                <p class="text-xs font-bold mt-1">Aprann Anglè & Enfòmatik nan 3 mwa !</p>
+                <p class="text-[11px] text-indigo-100">Enskri kounye a ak 20% rabè pou bachelye.</p>
+            </div>
+            <button onclick="openVipModal()" class="bg-white text-indigo-700 text-[11px] px-2.5 py-1.5 rounded-lg font-bold shrink-0">
+                Retire Pub
+            </button>
+        </div>
+
+        <!-- BA PWOGRESYON -->
+        <div class="bg-white dark:bg-gray-800 p-3 rounded-xl shadow-sm mb-4">
+            <div class="flex justify-between text-xs font-bold mb-1">
+                <span>📊 Pwogresyon Preparasyon w :</span>
+                <span id="progress-text" class="text-blue-600 dark:text-blue-400">0% Metrize</span>
+            </div>
+            <div class="w-full bg-gray-200 dark:bg-gray-700 rounded-full h-2.5">
+                <div id="progress-bar" class="bg-blue-600 h-2.5 rounded-full transition-all duration-500" style="width: 0%"></div>
+            </div>
+        </div>
+
+        <!-- 1. SEKSYON NS4 -->
+        <section id="ns4" class="tab-content active">
+            <div class="bg-white dark:bg-gray-800 p-3 rounded-xl shadow-sm mb-4">
+                <label class="text-xs font-bold uppercase text-gray-500 dark:text-gray-400">Seri NS4 ou a :</label>
+                <select id="seri-select" class="mt-1 w-full p-2 rounded-lg border dark:border-gray-700 bg-gray-50 dark:bg-gray-700 font-semibold text-sm">
+                    <option value="SMP">SMP (Syans Matematik ak Fizik)</option>
+                    <option value="SVT">SVT (Syans Lavi ak Latè)</option>
+                    <option value="SES">SES (Syans Ekonomik ak Sosyal)</option>
+                    <option value="LLA">LLA (Lèt, Lang ak A)</option>
+                </select>
+            </div>
+
+            <div class="flex gap-2 mb-4">
+                <button onclick="switchSubTab('sub-rezime', this)" class="sub-btn flex-1 bg-blue-600 text-white py-2 rounded-lg font-bold text-sm">📖 Rezime Kou</button>
+                <button onclick="switchSubTab('sub-egzamen', this)" class="sub-btn flex-1 bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-300 py-2 rounded-lg font-bold text-sm shadow-sm">📄 Egzamen (15 Ane)</button>
+            </div>
+
+            <!-- REZIME KOU -->
+            <div id="sub-rezime" class="space-y-3 no-copy">
+                <div class="bg-white dark:bg-gray-800 p-4 rounded-xl shadow-sm border-l-4 border-green-500">
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <span class="bg-green-100 text-green-800 text-xs px-2 py-0.5 rounded font-bold">GRATIS</span>
+                            <h3 class="font-bold text-base mt-1">Filozofi : Konsyans ak Enkonsyan</h3>
+                            <p class="text-xs text-gray-500 dark:text-gray-400 mt-1">Rezime konplè ak sitasyon Descartes & Freud.</p>
+                        </div>
+                        <button onclick="readLesson('Filozofi : Konsyans ak Enkonsyan', '1. Konsyans : Konesans imedya moun genyen de tèt li (Descartes : Mwen panse, donk mwen egziste).<br><br>2. Enkonsyan (Freud) : Pati nan lespri moun ki kache dezi ak souvni ki refoule.')" class="bg-blue-600 text-white text-xs px-3 py-2 rounded-lg font-bold">Li</button>
+                    </div>
+                </div>
+
+                <div class="bg-white dark:bg-gray-800 p-4 rounded-xl shadow-sm border-l-4 border-amber-500">
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <span class="bg-amber-100 text-amber-800 text-xs px-2 py-0.5 rounded font-bold">👑 VIP</span>
+                            <h3 class="font-bold text-base mt-1">Matematik : Fonksyon Logaritm & Ekspozansyèl</h3>
+                            <p class="text-xs text-gray-500 dark:text-gray-400 mt-1">Fòmil derivasyon, limit ak etid fonksyon.</p>
+                        </div>
+                        <button onclick="accessVipContent('Matematik : Logaritm & Ekspozansyèl', 'Fòmil kle :<br>• ln(a × b) = ln(a) + ln(b)<br>• Derive ln(u) = u\' / u<br>• Derive e^u = u\' × e^u')" class="vip-lock-btn bg-gray-800 dark:bg-gray-700 text-amber-400 text-xs px-3 py-2 rounded-lg font-bold">
+                            <i class="fas fa-lock mr-1"></i> Debloke
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- EGZAMEN 15 ANE -->
+            <div id="sub-egzamen" class="hidden space-y-3 no-copy">
+                <div class="bg-white dark:bg-gray-800 p-4 rounded-xl shadow-sm flex justify-between items-center">
+                    <div>
+                        <span class="bg-green-100 text-green-800 text-xs px-2 py-0.5 rounded font-bold">GRATIS</span>
+                        <h4 class="font-bold mt-1">Egzamen Leta 2025 - Matematik</h4>
+                        <p class="text-xs text-gray-500">Tèks + Korije detaye</p>
+                    </div>
+                    <button onclick="readLesson('Egzamen 2025 - Matematik', 'Egzèsis : Rezoud nan R : ln(2x - 1) = 0.<br><br>Korije : 2x - 1 = 1 => 2x = 2 => x = 1. (S = {1})')" class="bg-green-600 text-white text-xs px-3 py-2 rounded-lg font-bold">Ouvri</button>
+                </div>
+
+                <div class="bg-white dark:bg-gray-800 p-4 rounded-xl shadow-sm flex justify-between items-center">
+                    <div>
+                        <span class="bg-amber-100 text-amber-800 text-xs px-2 py-0.5 rounded font-bold">👑 VIP (2011-2026)</span>
+                        <h4 class="font-bold mt-1">Achiv Konplè 15 Ane Egzamen (Tout Matyè)</h4>
+                        <p class="text-xs text-gray-500">2011 jiska 2026 + Tout Korije Ofisyèl</p>
+                    </div>
+                    <button onclick="accessVipContent('Achiv 15 Ane Egzamen', 'Tout sijè egzamen MENFP 2011-2026 yo disponib la a.')" class="vip-lock-btn bg-gray-800 dark:bg-gray-700 text-amber-400 text-xs px-3 py-2 rounded-lg font-bold">
+                        <i class="fas fa-lock mr-1"></i> Debloke
+                    </button>
+                </div>
+            </div>
+        </section>
+        <!-- 2. SEKSYON QUIZ KWONOMETRE & KALKILATRIS BAC -->
+        <section id="quiz" class="tab-content">
+            
+            <!-- QUIZ KWONOMETRE -->
+            <div class="bg-white dark:bg-gray-800 p-4 rounded-xl shadow-sm mb-5">
+                <div class="flex justify-between items-center border-b dark:border-gray-700 pb-2 mb-3">
+                    <h2 class="font-bold text-base">⏱️ Quiz Kwonometre NS4 / UEH</h2>
+                    <span id="quiz-timer" class="bg-red-100 text-red-700 font-mono font-bold px-2.5 py-1 rounded text-xs">02:00</span>
+                </div>
+
+                <div id="quiz-start-screen">
+                    <p class="text-xs text-gray-600 dark:text-gray-300 mb-3">Ou gen <strong>2 minit</strong> pou reponn 5 kesyon. Chak bon repons ogmante ba pwogresyon w !</p>
+                    <button onclick="startQuiz()" class="bg-indigo-600 hover:bg-indigo-700 text-white px-5 py-2.5 rounded-xl font-bold text-sm shadow">
+                        🚀 Kòmanse Quiz la
+                    </button>
+                </div>
+
+                <div id="quiz-play-screen" class="hidden">
+                    <p id="quiz-q-num" class="text-xs font-bold text-indigo-600 uppercase mb-1">Kesyon 1 / 5</p>
+                    <h3 id="quiz-question" class="font-bold text-sm mb-3">Kesyon...</h3>
+                    <div id="quiz-options" class="space-y-2"></div>
+                    <div id="quiz-feedback" class="hidden mt-3 p-2.5 rounded-lg text-xs font-semibold"></div>
+                    <button id="quiz-next-btn" onclick="nextQuestion()" class="hidden mt-3 w-full bg-blue-600 text-white py-2 rounded-lg font-bold text-sm">Kesyon Swivan →</button>
+                </div>
+
+                <div id="quiz-result-screen" class="hidden text-center py-4">
+                    <h3 class="font-bold text-lg text-green-600">🎉 Quiz Fini !</h3>
+                    <p id="quiz-score-text" class="text-sm font-bold my-2">Nòt ou : 4 / 5</p>
+                    <button onclick="startQuiz()" class="bg-indigo-600 text-white px-4 py-2 rounded-lg text-xs font-bold">Refè Quiz la</button>
+                </div>
+            </div>
+
+            <!-- KALKILATRIS MWAYÈN BAC -->
+            <div class="bg-white dark:bg-gray-800 p-4 rounded-xl shadow-sm">
+                <h2 class="font-bold text-base mb-1">🧮 Kalkilatris Mwayèn Bac</h2>
+                <p class="text-xs text-gray-500 mb-3">Antre nòt ou estime yo pou wè si w ap admis :</p>
+                
+                <div class="grid grid-cols-2 gap-2 text-xs mb-3">
+                    <div>
+                        <label class="font-bold">Matematik (/300)</label>
+                        <input type="number" id="note-math" placeholder="Ex: 180" class="w-full p-2 border rounded dark:bg-gray-700 dark:border-gray-600 mt-1">
+                    </div>
+                    <div>
+                        <label class="font-bold">Filozofi (/200)</label>
+                        <input type="number" id="note-philo" placeholder="Ex: 120" class="w-full p-2 border rounded dark:bg-gray-700 dark:border-gray-600 mt-1">
+                    </div>
+                    <div>
+                        <label class="font-bold">Syans / SVT (/200)</label>
+                        <input type="number" id="note-svt" placeholder="Ex: 130" class="w-full p-2 border rounded dark:bg-gray-700 dark:border-gray-600 mt-1">
+                    </div>
+                    <div>
+                        <label class="font-bold">Lang & Istwa (/300)</label>
+                        <input type="number" id="note-lang" placeholder="Ex: 190" class="w-full p-2 border rounded dark:bg-gray-700 dark:border-gray-600 mt-1">
+                    </div>
+                </div>
+                <button onclick="calculateBac()" class="w-full bg-green-600 text-white py-2 rounded-lg font-bold text-sm">Kalkile Rezilta mwen</button>
+                <div id="bac-result" class="hidden mt-3 p-3 rounded-lg text-center text-sm font-bold"></div>
+            </div>
+        </section>
+
+        <!-- 3. SEKSYON KONKOU UEH -->
+        <section id="ueh" class="tab-content">
+            <h2 class="text-lg font-bold mb-3">🏛️ Preparasyon Konkou UEH</h2>
+            <div class="space-y-3 no-copy">
+                <div class="bg-white dark:bg-gray-800 p-4 rounded-xl shadow-sm flex justify-between items-center">
+                    <div>
+                        <h4 class="font-bold">FMP (Medsin ak Famasi)</h4>
+                        <p class="text-xs text-gray-500">Byoloji, Chimi, Fizik, Kilti Jeneral</p>
+                    </div>
+                    <button onclick="accessVipContent('Konkou FMP - UEH', 'Sijè Konkou FMP :<br>• Byoloji selilè ak jenetik<br>• Chimi òganik ak solisyon akeuz')" class="vip-lock-btn bg-gray-800 text-amber-400 text-xs px-3 py-2 rounded-lg font-bold"><i class="fas fa-lock"></i> VIP</button>
+                </div>
+                <div class="bg-white dark:bg-gray-800 p-4 rounded-xl shadow-sm flex justify-between items-center">
+                    <div>
+                        <h4 class="font-bold">FDS (Fakilte Syans)</h4>
+                        <p class="text-xs text-gray-500">Matematik, Fizik, Chimi</p>
+                    </div>
+                    <button onclick="accessVipContent('Konkou FDS - UEH', 'Sijè Konkou FDS :<br>• Analiz matematik, Aljèb lineyè, Jewometri')" class="vip-lock-btn bg-gray-800 text-amber-400 text-xs px-3 py-2 rounded-lg font-bold"><i class="fas fa-lock"></i> VIP</button>
+                </div>
+                <div class="bg-white dark:bg-gray-800 p-4 rounded-xl shadow-sm flex justify-between items-center">
+                    <div>
+                        <h4 class="font-bold">FDSE (Dwa ak Syans Ekonomik)</h4>
+                        <p class="text-xs text-gray-500">Kilti Jeneral, Fransè, Matematik</p>
+                    </div>
+                    <button onclick="accessVipContent('Konkou FDSE - UEH', 'Sijè Konkou FDSE :<br>• Konstitisyon 1987 ak Istwa Politik Ayiti')" class="vip-lock-btn bg-gray-800 text-amber-400 text-xs px-3 py-2 rounded-lg font-bold"><i class="fas fa-lock"></i> VIP</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. SEKSYON BOUS ETID & PWOGRAM AMBASSADEUR -->
+        <section id="bous" class="tab-content">
+            <div class="bg-gradient-to-r from-amber-500 to-orange-600 text-white p-4 rounded-xl shadow-md mb-5">
+                <div class="flex items-center gap-2 mb-1">
+                    <i class="fas fa-gift text-xl"></i>
+                    <h3 class="font-bold text-base">Pwogram Ambassadeur (1 Mwa VIP Gratis !)</h3>
+                </div>
+                <p class="text-xs text-amber-50 mb-3">
+                    Envite <strong>5 zanmi</strong> telechaje aplikasyon an. Lè yo aktive abònman VIP 100 HTG yo a, voye non yo sou WhatsApp pou w resevwa <strong>1 mwa VIP gratis</strong> !
+                </p>
+                <button onclick="shareAppWhatsApp()" class="w-full bg-white text-orange-600 py-2 rounded-lg font-bold text-xs shadow flex items-center justify-center gap-2">
+                    <i class="fab fa-whatsapp text-base"></i> Pataje Aplikasyon an ak Zanmi w
+                </button>
+            </div>
+
+            <h2 class="text-lg font-bold mb-3">🌍 Aktyalite & Bous Etid (Gratis)</h2>
+            <div class="space-y-3">
+                <div class="bg-white dark:bg-gray-800 p-4 rounded-xl shadow-sm border-l-4 border-amber-500">
+                    <span class="bg-amber-100 text-amber-800 text-xs px-2 py-0.5 rounded font-bold">Entènasyonal</span>
+                    <h3 class="font-bold mt-2">Bous Etid Kanada, Lafrans & Brezil</h3>
+                    <p class="text-xs text-gray-500 dark:text-gray-400 mt-1">Pwogram Lisans (1er cycle) pou bachelye ayisyen.</p>
+                </div>
+                <div class="bg-white dark:bg-gray-800 p-4 rounded-xl shadow-sm border-l-4 border-teal-500">
+                    <span class="bg-teal-100 text-teal-800 text-xs px-2 py-0.5 rounded font-bold">Ayiti</span>
+                    <h3 class="font-bold mt-2">Bous Inivèsite Lokal an Ayiti</h3>
+                    <p class="text-xs text-gray-500 dark:text-gray-400 mt-1">Pwogram bous MENFP ak inivèsite prive yo.</p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+        <!-- FENÈT POU LI KOU YO -->
+    <div id="lesson-modal" class="hidden fixed inset-0 bg-black/70 z-50 flex items-center justify-center p-4 no-copy">
+        <div class="bg-white dark:bg-gray-800 rounded-2xl max-w-lg w-full p-5 shadow-2xl">
+            <div class="flex justify-between items-center border-b dark:border-gray-700 pb-3">
+                <h3 id="lesson-title" class="font-bold text-lg">Tit Kou a</h3>
+                <button onclick="closeModal('lesson-modal')" class="text-gray-500 text-xl font-bold">&times;</button>
+            </div>
+            <div id="lesson-body" class="py-4 text-sm leading-relaxed max-h-80 overflow-y-auto"></div>
+            <button onclick="closeModal('lesson-modal')" class="w-full bg-blue-600 text-white py-2 rounded-lg font-bold">Fèmen</button>
+        </div>
+    </div>
+
+    <!-- FENÈT PEMAN NATCASH & ID APARÈY INIK -->
+    <div id="vip-modal" class="hidden fixed inset-0 bg-black/80 z-50 flex items-center justify-center p-4 overflow-y-auto">
+        <div class="bg-white dark:bg-gray-800 rounded-2xl max-w-md w-full p-5 shadow-2xl border-2 border-amber-500 my-auto">
+            <div class="flex justify-between items-center mb-2">
+                <h3 class="font-bold text-lg text-amber-600 dark:text-amber-400">👑 Pase Manm VIP</h3>
+                <button onclick="closeModal('vip-modal')" class="text-gray-500 text-2xl font-bold">&times;</button>
+            </div>
+            
+            <div class="bg-blue-50 dark:bg-blue-900/30 border border-blue-200 p-2 rounded-lg mb-3 flex justify-between items-center">
+                <span class="text-xs font-semibold">ID Aparèy ou :</span>
+                <span id="device-id-display" class="font-mono font-extrabold text-sm text-blue-700 dark:text-blue-300">HT-0000</span>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2 mb-3">
+                <div class="border-2 border-amber-500 bg-amber-50 dark:bg-amber-900/20 p-2 rounded-xl text-center">
+                    <span class="text-[10px] font-bold uppercase text-amber-700">Pa Mwa</span>
+                    <p class="text-base font-extrabold">100 HTG</p>
+                    <p class="text-[10px] text-gray-500">30 Jou</p>
+                </div>
+                <div class="border-2 border-green-500 bg-green-50 dark:bg-green-900/20 p-2 rounded-xl text-center">
+                    <span class="text-[10px] font-bold uppercase text-green-700">Tout Ane a</span>
+                    <p class="text-base font-extrabold">400 HTG</p>
+                    <p class="text-[10px] text-gray-500">365 Jou</p>
+                </div>
+            </div>
+
+            <div class="bg-gray-50 dark:bg-gray-700 p-3 rounded-xl mb-3 text-center">
+                <p class="text-xs font-bold uppercase mb-1">1. Peye pa Natcash</p>
+                <img id="qr-img" src="" alt="QR Natcash" class="w-24 h-24 mx-auto my-1.5 rounded-lg border bg-white p-1">
+                <div class="flex items-center justify-between bg-white dark:bg-gray-800 p-2 rounded border">
+                    <span id="natcash-display" class="font-mono font-bold text-sm text-blue-700">509 3000-0000</span>
+                    <button onclick="copyNatcash()" class="bg-gray-200 dark:bg-gray-600 text-xs px-2 py-1 rounded font-bold">Kopye</button>
+                </div>
+            </div>
+
+            <button onclick="sendWhatsAppProof()" class="w-full bg-green-600 text-white py-2 rounded-xl font-bold text-xs mb-3 shadow">
+                <i class="fab fa-whatsapp"></i> 2. Voye prèv + ID sou WhatsApp
+            </button>
+
+            <div class="border-t dark:border-gray-700 pt-2">
+                <label class="text-xs font-bold block mb-1">3. Antre Kòd Deblokaj inik ou a :</label>
+                <div class="flex gap-2">
+                    <input type="text" id="vip-code-input" placeholder="Ex: M1-8492-X9K4" class="flex-1 p-2 border rounded-lg dark:bg-gray-700 text-xs uppercase font-mono font-bold">
+                    <button onclick="activateVipCode()" class="bg-blue-700 text-white px-4 py-2 rounded-lg text-xs font-bold">Aktive</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MENI NAVIGASYON ANBA -->
+    <nav class="fixed bottom-0 left-0 right-0 bg-white dark:bg-gray-800 border-t border-gray-200 dark:border-gray-700 flex justify-around py-2 shadow-lg z-40">
+        <button onclick="switchTab('ns4', this)" class="nav-btn text-blue-700 flex flex-col items-center text-xs font-semibold"><i class="fas fa-book-open text-lg mb-1"></i>NS4 / Bac</button>
+        <button onclick="switchTab('quiz', this)" class="nav-btn text-gray-500 flex flex-col items-center text-xs font-semibold"><i class="fas fa-stopwatch text-lg mb-1"></i>Quiz & Bac</button>
+        <button onclick="switchTab('ueh', this)" class="nav-btn text-gray-500 flex flex-col items-center text-xs font-semibold"><i class="fas fa-university text-lg mb-1"></i>Konkou UEH</button>
+        <button onclick="switchTab('bous', this)" class="nav-btn text-gray-500 flex flex-col items-center text-xs font-semibold"><i class="fas fa-graduation-cap text-lg mb-1"></i>Bous & Kado</button>
+    </nav>
+        <script>
+        const SECRET_SALT = "AYITI_NS4_UEH_2026_GOLD";
+
+        function getDeviceId() {
+            let devId = localStorage.getItem('student_device_id');
+            if (!devId) {
+                const randNum = Math.floor(1000 + Math.random() * 9000);
+                devId = "HT-" + randNum;
+                localStorage.setItem('student_device_id', devId);
+            }
+            return devId;
+        }
+        const MY_DEVICE_ID = getDeviceId();
+
+        document.getElementById('device-id-display').innerText = MY_DEVICE_ID;
+        document.getElementById('natcash-display').innerText = MON_NUMERO_NATCASH;
+        document.getElementById('qr-img').src = QR_CODE_NATCASH_URL;
+
+        function computeExpectedCode(devId, plan) {
+            const raw = devId + "-" + plan + "-" + SECRET_SALT;
+            let hash = 0;
+            for (let i = 0; i < raw.length; i++) {
+                hash = ((hash << 5) - hash) + raw.charCodeAt(i);
+                hash |= 0;
+            }
+            const signature = Math.abs(hash).toString(36).toUpperCase().padStart(6, 'X').slice(0, 6);
+            return `${plan}-${devId.replace('HT-', '')}-${signature}`;
+        }
+
+        function activateVipCode() {
+            const inputCode = document.getElementById('vip-code-input').value.trim().toUpperCase();
+            const expectedM1 = computeExpectedCode(MY_DEVICE_ID, "M1");
+            const expectedY1 = computeExpectedCode(MY_DEVICE_ID, "Y1");
+
+            let days = 0;
+            if (inputCode === expectedM1) days = 30;
+            else if (inputCode === expectedY1) days = 365;
+
+            if (days > 0) {
+                const duration = days * 24 * 60 * 60 * 1000;
+                localStorage.setItem('vip_expiry', new Date().getTime() + duration);
+                alert("Felisitasyon ! Aksè VIP ou aktive pou " + days + " jou !");
+                closeModal('vip-modal');
+                updateVipUI();
+            } else {
+                alert("Kòd sa a pa valid pou aparèy ou a (" + MY_DEVICE_ID + ").");
+            }
+        }
+
+        function isUserVip() {
+            const expiry = localStorage.getItem('vip_expiry');
+            if (!expiry) return false;
+            return new Date().getTime() < parseInt(expiry);
+        }
+
+        function updateVipUI() {
+            if (isUserVip()) {
+                document.getElementById('statut-badge').innerText = "✅ Manm VIP Aktif (" + MY_DEVICE_ID + ")";
+                document.getElementById('statut-badge').className = "text-xs text-green-300 font-bold";
+                document.getElementById('ad-banner').style.display = 'none';
+                document.querySelectorAll('.vip-lock-btn').forEach(btn => {
+                    btn.innerHTML = '<i class="fas fa-unlock mr-1"></i> Louvri';
+                    btn.classList.remove('bg-gray-800', 'text-amber-400');
+                    btn.classList.add('bg-blue-600', 'text-white');
+                });
+            }
+        }
+        updateVipUI();
+
+        function accessVipContent(title, content) {
+            if (isUserVip()) readLesson(title, content);
+            else openVipModal();
+        }
+
+        function sendWhatsAppProof() {
+            const msg = encodeURIComponent("Bonjou ! Mwen fèk peye pa Natcash pou abònman VIP.\nID Aparèy mwen : " + MY_DEVICE_ID + "\nMen prèv la :");
+            window.open("https://wa.me" + MON_WHATSAPP + "?text=" + msg, '_blank');
+        }
+
+        function shareAppWhatsApp() {
+            const msg = encodeURIComponent("Dekouvri aplikasyon Bac & UEH Prep la (NS4, Konkou UEH, Bous) : " + window.location.href);
+            window.open("https://wa.me?text=" + msg, '_blank');
+        }
+
+        function copyNatcash() {
+            navigator.clipboard.writeText(MON_NUMERO_NATCASH);
+            alert("Nimewo Natcash kopye : " + MON_NUMERO_NATCASH);
+        }
+                  const quizQuestions = [
+            { q: "Ki otè ki te ekri : « Je pense, donc je suis » ?", opts: ["Sigmund Freud", "René Descartes", "Jean-Jacques Rousseau"], ans: 1, exp: "René Descartes (1637)." },
+            { q: "Ki valè derive f(x) = ln(3x) ?", opts: ["1 / x", "3 / x", "1 / 3x"], ans: 0, exp: "Derive ln(u) se u'/u = 3/3x = 1/x." },
+            { q: "Ki dat okipasyon amerikèn nan an Ayiti te kòmanse ?", opts: ["18 Novanm 1803", "28 Jiyè 1915", "7 Fevriye 1986"], ans: 1, exp: "28 Jiyè 1915." },
+            { q: "Nan ki ane yo te kreye UEH ?", opts: ["1944", "1804", "1987"], ans: 0, exp: "1944." },
+            { q: "Ki inite entènasyonal fòs nan Fizik ?", opts: ["Joule (J)", "Newton (N)", "Watt (W)"], ans: 1, exp: "Newton (N)." }
+        ];
+
+        let currentQ = 0, score = 0, timerInterval, timeLeft = 120;
+
+        function startQuiz() {
+            currentQ = 0; score = 0; timeLeft = 120;
+            document.getElementById('quiz-start-screen').classList.add('hidden');
+            document.getElementById('quiz-result-screen').classList.add('hidden');
+            document.getElementById('quiz-play-screen').classList.remove('hidden');
+            clearInterval(timerInterval);
+            timerInterval = setInterval(() => {
+                timeLeft--;
+                let mins = Math.floor(timeLeft / 60);
+                let secs = timeLeft % 60;
+                document.getElementById('quiz-timer').innerText = "0" + mins + ":" + (secs < 10 ? "0" : "") + secs;
+                if (timeLeft <= 0) finishQuiz();
+            }, 1000);
+            loadQuestion();
+        }
+
+        function loadQuestion() {
+            const qObj = quizQuestions[currentQ];
+            document.getElementById('quiz-q-num').innerText = "Kesyon " + (currentQ + 1) + " / " + quizQuestions.length;
+            document.getElementById('quiz-question').innerText = qObj.q;
+            document.getElementById('quiz-feedback').classList.add('hidden');
+            document.getElementById('quiz-next-btn').classList.add('hidden');
+            const optsDiv = document.getElementById('quiz-options');
+            optsDiv.innerHTML = '';
+            qObj.opts.forEach((opt, idx) => {
+                const btn = document.createElement('button');
+                btn.className = "w-full text-left p-2.5 rounded-lg border dark:border-gray-600 text-xs font-semibold hover:bg-blue-50 dark:hover:bg-gray-700";
+                btn.innerText = opt;
+                btn.onclick = () => checkAnswer(idx, btn);
+                optsDiv.appendChild(btn);
+            });
+        }
+
+        function checkAnswer(selectedIdx, btnElement) {
+            const qObj = quizQuestions[currentQ];
+            const fb = document.getElementById('quiz-feedback');
+            fb.classList.remove('hidden');
+            document.querySelectorAll('#quiz-options button').forEach(b => b.disabled = true);
+            if (selectedIdx === qObj.ans) {
+                score++;
+                btnElement.classList.add('bg-green-100', 'border-green-500', 'text-green-800');
+                fb.className = "mt-3 p-2.5 rounded-lg text-xs font-semibold bg-green-100 text-green-800";
+                fb.innerText = "✅ Bravo ! " + qObj.exp;
+            } else {
+                btnElement.classList.add('bg-red-100', 'border-red-500', 'text-red-800');
+                fb.className = "mt-3 p-2.5 rounded-lg text-xs font-semibold bg-red-100 text-red-800";
+                fb.innerText = "❌ Pa toutafè. " + qObj.exp;
+            }
+            document.getElementById('quiz-next-btn').classList.remove('hidden');
+        }
+
+        function nextQuestion() {
+            currentQ++;
+            if (currentQ < quizQuestions.length) loadQuestion();
+            else finishQuiz();
+        }
+
+        function finishQuiz() {
+            clearInterval(timerInterval);
+            document.getElementById('quiz-play-screen').classList.add('hidden');
+            document.getElementById('quiz-result-screen').classList.remove('hidden');
+            document.getElementById('quiz-score-text').innerText = "Ou fè " + score + " sou " + quizQuestions.length + " !";
+            const pct = Math.round((score / quizQuestions.length) * 100);
+            localStorage.setItem('user_progress', pct);
+            updateProgressBar();
+        }
+
+        function updateProgressBar() {
+            const savedPct = localStorage.getItem('user_progress') || 0;
+            document.getElementById('progress-bar').style.width = savedPct + "%";
+            document.getElementById('progress-text').innerText = savedPct + "% Metrize";
+        }
+        updateProgressBar();
+
+        function calculateBac() {
+            const m = parseFloat(document.getElementById('note-math').value) || 0;
+            const p = parseFloat(document.getElementById('note-philo').value) || 0;
+            const s = parseFloat(document.getElementById('note-svt').value) || 0;
+            const l = parseFloat(document.getElementById('note-lang').value) || 0;
+            const total = m + p + s + l;
+            const resDiv = document.getElementById('bac-result');
+            resDiv.classList.remove('hidden');
+            if (total >= 500) {
+                resDiv.className = "mt-3 p-3 rounded-lg text-center text-xs font-bold bg-green-100 text-green-800";
+                resDiv.innerText = "🎉 Total : " + total + " / 1000 — OU ADMIS !";
+            } else {
+                resDiv.className = "mt-3 p-3 rounded-lg text-center text-xs font-bold bg-amber-100 text-amber-800";
+                resDiv.innerText = "⚠️ Total : " + total + " / 1000 — Ou manke " + (500 - total) + " pwen.";
+            }
+        }
+
+        function switchTab(tabId, btnElement) {
+            document.querySelectorAll('.tab-content').forEach(sec => sec.classList.remove('active'));
+            document.getElementById(tabId).classList.add('active');
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('text-blue-700', 'dark:text-blue-400');
+                btn.classList.add('text-gray-500');
+            });
+            btnElement.classList.remove('text-gray-500');
+            btnElement.classList.add('text-blue-700', 'dark:text-blue-400');
+        }
+
+        function switchSubTab(subId, btnElement) {
+            document.getElementById('sub-rezime').classList.add('hidden');
+            document.getElementById('sub-egzamen').classList.add('hidden');
+            document.getElementById(subId).classList.remove('hidden');
+            document.querySelectorAll('.sub-btn').forEach(b => {
+                b.className = "sub-btn flex-1 bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-300 py-2 rounded-lg font-bold text-sm shadow-sm";
+            });
+            btnElement.className = "sub-btn flex-1 bg-blue-600 text-white py-2 rounded-lg font-bold text-sm";
+        }
+
+        function readLesson(title, content) {
+            document.getElementById('lesson-title').innerText = title;
+            document.getElementById('lesson-body').innerHTML = content;
+            document.getElementById('lesson-modal').classList.remove('hidden');
+        }
+
+        function openVipModal() { document.getElementById('vip-modal').classList.remove('hidden'); }
+        function closeModal(id) { document.getElementById(id).classList.add('hidden'); }
+
+        function toggleDarkMode() {
+            document.documentElement.classList.toggle('dark');
+            const icon = document.getElementById('dark-icon');
+            icon.classList.toggle('fa-moon');
+            icon.classList.toggle('fa-sun');
+        }
+    </script>
+</body>
+</html>
