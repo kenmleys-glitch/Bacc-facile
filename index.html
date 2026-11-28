@@ -132,157 +132,152 @@
         <button id="b-vip" onclick="go('p-vip', this)">🟠 Abonnement (100 Gds)</button>
     </div>
         <script>
-        let id = localStorage.getItem('dev_id') || ("HT-" + Math.floor(1000 + Math.random() * 9000));
-        localStorage.setItem('dev_id', id);
-        document.getElementById('dev-id').innerText = id;
+let id = localStorage.getItem('dev_id') || ("HT-" + Math.floor(1000 + Math.random() * 9000));
+localStorage.setItem('dev_id', id);
+document.getElementById('dev-id').innerText = id;
 
-        function isVip() {
-            const exp = localStorage.getItem('vip_exp');
-            return exp && (new Date().getTime() < parseInt(exp));
-        }
+function isVip() {
+  const exp = localStorage.getItem('vip_exp');
+  return exp && (new Date().getTime() < parseInt(exp));
+}
 
-        function upUi() {
-            document.getElementById('u-name').innerText = localStorage.getItem('u_name') || "Elèv NS4";
-            document.getElementById('u-school').innerText = localStorage.getItem('u_sch') || "Lycée / Collège d'Haïti";
-            document.getElementById('u-pts').innerText = localStorage.getItem('u_pts') || "0";
-            if (isVip()) {
-                const daysLeft = Math.ceil((parseInt(localStorage.getItem('vip_exp')) - new Date().getTime()) / 86400000);
-                document.getElementById('vip-pill').innerText = "Kont VIP Aktif ⭐ (" + daysLeft + " jou rete)";
-                document.getElementById('vip-pill').classList.add('vip');
-            }
-        }
-        upUi();
+function upUi() {
+  document.getElementById('u-name').innerText = localStorage.getItem('u_name') || "Elèv NS4";
+  document.getElementById('u-school').innerText = localStorage.getItem('u_sch') || "Lycée / Collège d'Haïti";
+  document.getElementById('u-pts').innerText = localStorage.getItem('u_pts') || "0";
+  if (isVip()) {
+    const daysLeft = Math.ceil((parseInt(localStorage.getItem('vip_exp')) - new Date().getTime()) / 86400000);
+    document.getElementById('vip-pill').innerText = "Kont VIP Aktif ⭐ (" + daysLeft + " jou rete)";
+    document.getElementById('vip-pill').classList.add('vip');
+  }
+}
+upUi();
 
-        function go(p, b) {
-            document.querySelectorAll('.page').forEach(x => x.classList.remove('active'));
-            document.getElementById(p).classList.add('active');
-            document.querySelectorAll('.nav button').forEach(x => x.classList.remove('active'));
-            if (b) b.classList.add('active');
-        }
+function go(p, b) {
+  document.querySelectorAll('.page').forEach(x => x.classList.remove('active'));
+  document.getElementById(p).classList.add('active');
+  document.querySelectorAll('.nav button').forEach(x => x.classList.remove('active'));
+  if (b) b.classList.add('active');
+}
 
-        function editProf() {
-            let n = prompt("Non ak Siyati w :", localStorage.getItem('u_name') || ""); if (n) localStorage.setItem('u_name', n);
-            let s = prompt("Non Lekòl ou :", localStorage.getItem('u_sch') || ""); if (s) localStorage.setItem('u_sch', s);
-            upUi();
-        }
+function editProf() {
+  let n = prompt("Non ak Siyati w :", localStorage.getItem('u_name') || "");
+  if (n) localStorage.setItem('u_name', n);
+  let s = prompt("Non Lekòl ou :", localStorage.getItem('u_sch') || "");
+  if (s) localStorage.setItem('u_sch', s);
+  upUi();
+}
 
-        function makeCode(dev, plan) {
-            let h = 0, raw = dev.trim().toUpperCase() + "-" + plan + "-42402215";
-            for (let i = 0; i < raw.length; i++) { h = ((h << 5) - h) + raw.charCodeAt(i); h |= 0; }
-            return plan + "-" + dev.trim().toUpperCase().replace('HT-', '') + "-" + Math.abs(h).toString(36).toUpperCase().padStart(5, 'X').slice(0, 5);
-        }
+function makeCode(dev, plan) {
+  let h = 0, raw = dev.trim().toUpperCase() + "-" + plan + "-42402215";
+  for (let i = 0; i < raw.length; i++) { h = ((h << 5) - h) + raw.charCodeAt(i); h |= 0; }
+  return plan + "-" + dev.trim().toUpperCase().replace('HT-', '') + "-" + Math.abs(h).toString(36).toUpperCase().padStart(5, 'X').slice(0, 5);
+}
 
-        function checkCode() {
-            let c = document.getElementById('vip-code').value.trim().toUpperCase();
-            if (c === "42402215") {
-                let target = prompt("🔐 ADMIN : Antre ID Aparèy Elèv la :", id);
-                if (!target) return;
-                let isYear = confirm("Klike OK pou 600 Gds (365 Jou / 1 Ane)\nKlike Cancel pou 100 Gds (30 Jou / 1 Mwa)");
-                let plan = isYear ? "Y1" : "M1";
-                prompt("Men Kòd VIP (" + (isYear ? "600 Gds - 365 Jou" : "100 Gds - 30 Jou") + ") :", makeCode(target, plan));
-                return;
-            }
-            let days = (c === makeCode(id, "M1")) ? 30 : ((c === makeCode(id, "Y1")) ? 365 : 0);
-            if (days > 0) {
-                localStorage.setItem('vip_exp', new Date().getTime() + (days * 86400000));
-                alert("🎉 Felisitasyon ! Kont VIP aktive pou " + days + " jou !");
-                upUi();
-            } else {
-                alert("❌ Kòd sa a pa bon pou aparèy " + id);
-            }
-        }
+function checkCode() {
+  let c = document.getElementById('vip-code').value.trim().toUpperCase();
+  if (c === "42402215") {
+    let target = prompt("🔐 ADMIN : Antre ID Aparèy Elèv la :", id);
+    if (!target) return;
+    let isYear = confirm("OK = 600 Gds (365 Jou / 1 Ane)\nCancel = 100 Gds (30 Jou / 1 Mwa)");
+    let plan = isYear ? "Y1" : "M1";
+    prompt("Men Kòd VIP (" + (isYear ? "365 Jou" : "30 Jou") + ") :", makeCode(target, plan));
+    return;
+  }
+  let days = (c === makeCode(id, "M1")) ? 30 : ((c === makeCode(id, "Y1")) ? 365 : 0);
+  if (days > 0) {
+    localStorage.setItem('vip_exp', new Date().getTime() + (days * 86400000));
+    alert("🎉 Felisitasyon ! Kont VIP aktive pou " + days + " jou !");
+    upUi();
+  } else {
+    alert("❌ Kòd sa a pa bon pou aparèy " + id);
+  }
+}
 
-        function copyNat() { navigator.clipboard.writeText("50942402215"); alert("Nimewo Natcash kopye : 509 4240-2215"); }
-        function sendWa() {
+function copyNat() {
+  navigator.clipboard.writeText("50942402215");
+  alert("Nimewo Natcash kopye : 509 4240-2215");
+}
+
+function sendWa() {
   var msg = "Bonjou ! Mwen peye pa Natcash sou 50942402215. ID Aparèy mwen : " + id;
-  var url = "https://whatsapp.com" + encodeURIComponent(msg);
-  window.location.href = url;
+  window.location.href = "https://whatsapp.com" + encodeURIComponent(msg);
   return false;
-        }
-        function openSerie(s) {
-            let h = `<p style="background:#eff6ff; padding:8px; border-radius:8px; margin-bottom:8px;">🏛️ <strong>Pwogram Ofisyèl MENFP — Seri ${s}</strong></p>`;
-            h += `<div style="border:1px solid #cbd5e1; padding:9px; border-radius:8px; margin-bottom:8px;"><strong>📖 Filozofi (Gratis) :</strong> Konsyans (Descartes) vs Enkonsyan (Freud). Sitasyon kle pou disètasyon.</div>`;
-            if (isVip()) {
-  h += `<div onclick="showMat('${s}')" style="cursor:pointer; background:#ecfdf5; border:2px solid #10b981; padding:10px; border-radius:8px; margin-bottom:8px;">
-          <strong>✅ Tout Rezime Seri ${s} (Klike la) :</strong><br>Matematik, Fizik, Chimi, SVT, Ekonomi, Istwa/Jeyo.
-        </div>
-        <div onclick="showExam('${s}')" style="cursor:pointer; background:#eff6ff; border:2px solid #0038a8; padding:10px; border-radius:8px; margin-bottom:8px;">
-          <strong>📄 Fèy Egzamen MENFP 2012–2026 (Klike la) :</strong><br>Tout 15 ane egzamen Seri ${s} + Korije ofisyèl yo.
-        </div>
-        <div id="vip-content-box"></div>`;
-            }
-            function showMat(s) {
-  document.getElementById('vip-content-box').innerHTML = `
-    <div style="background:#f8fafc; border:1px solid #cbd5e1; padding:10px; border-radius:8px; margin-top:6px;">
-      <h4 style="color:#059669; margin-bottom:6px;">📚 Fòmil & Rezime Kle — Seri ${s}</h4>
-      <p><strong>• Matematik :</strong> Fonksyon logaritmik (ln), Ekspoansyèl, Entegral, Konplèks (z = a + bi).</p>
-      <p style="margin-top:4px;"><strong>• Fizik / Chimi :</strong> Lwa Newton, Endiksyon elektwomayetik, Asid-Baz (pH = -log[H3O+]), Alkan/Alkèn.</p>
-      <p style="margin-top:4px;"><strong>• SVT / Ekonomi :</strong> Jenetik (ADN/ARN), Sistèm nève, PIB, Enflasyon ak Chomaj an Ayiti.</p>
-    </div>`;
+}
+            function showM(tit, html) {
+  document.getElementById('m-title').innerText = tit;
+  document.getElementById('m-body').innerHTML = html;
+  document.getElementById('modal').style.display = 'flex';
+}
+
+function openSerie(s) {
+  let h = '<p style="background:#eff6ff;padding:8px;border-radius:8px;margin-bottom:8px;">🏛️ <strong>Pwogram Ofisyèl MENFP — Seri ' + s + '</strong></p>';
+  h += '<div style="border:1px solid #cbd5e1;padding:9px;border-radius:8px;margin-bottom:8px;"><strong>📖 Filozofi (Gratis) :</strong> Konsyans (Descartes) vs Enkonsyan (Freud). Sitasyon kle pou disètasyon.</div>';
+  if (isVip()) {
+    h += '<div onclick="showMat(\'' + s + '\')" style="cursor:pointer;background:#ecfdf5;border:2px solid #10b981;padding:10px;border-radius:8px;margin-bottom:8px;"><strong>✅ Tout Rezime Seri ' + s + ' (Klike la) :</strong><br>Matematik, Fizik, Chimi, SVT, Ekonomi, Istwa/Jeyo.</div>';
+    h += '<div onclick="showExam(\'' + s + '\')" style="cursor:pointer;background:#eff6ff;border:2px solid #0038a8;padding:10px;border-radius:8px;margin-bottom:8px;"><strong>📄 Fèy Egzamen MENFP 2012–2026 (Klike la) :</strong><br>Tout 15 ane egzamen Seri ' + s + ' + Korije ofisyèl yo.</div>';
+    h += '<div id="vip-box"></div>';
+  } else {
+    h += '<div style="background:#fffbeb;border:1px solid #f59e0b;padding:12px;border-radius:8px;text-align:center;"><p style="font-weight:bold;color:#b45309;margin-bottom:6px;">🔒 Rezime ' + s + ' & 15 Ane Egzamen Bloke</p><button class="btn" onclick="document.getElementById(\'modal\').style.display=\'none\';go(\'p-vip\',document.getElementById(\'b-vip\'))">Debloke ak VIP (100 Gds)</button></div>';
+  }
+  showM("🎓 NS4 - Seri " + s, h);
+}
+
+function showMat(s) {
+  document.getElementById('vip-box').innerHTML = '<div style="background:#f8fafc;border:1px solid #cbd5e1;padding:10px;border-radius:8px;margin-top:6px;"><h4 style="color:#059669;margin-bottom:6px;">📚 Fòmil & Rezime Kle — Seri ' + s + '</h4><p><strong>• Matematik :</strong> Fonksyon ln(x), Ekspoansyèl e^x, Entegral, Nonm Konplèks (z = a + bi).</p><p style="margin-top:4px;"><strong>• Fizik / Chimi :</strong> Lwa Newton (F=ma), Endiksyon mayetik, pH = -log[H3O+], Alkan/Alkèn.</p><p style="margin-top:4px;"><strong>• SVT / Ekonomi :</strong> Jenetik (ADN/ARN), Sistèm nève, PIB, Enflasyon ak Chomaj an Ayiti.</p></div>';
 }
 
 function showExam(s) {
-  document.getElementById('vip-content-box').innerHTML = `
-    <div style="background:#f8fafc; border:1px solid #cbd5e1; padding:10px; border-radius:8px; margin-top:6px;">
-      <h4 style="color:#0038a8; margin-bottom:6px;">📝 Egzamen MENFP & Korije — Seri ${s}</h4>
-      <p><strong>1. Egzamen 2024 (Matematik) :</strong> Rezoud nan ℝ : e^(2x) - 3e^x + 2 = 0.<br><em style="color:#059669;">✔ Korije : Poze X = e^x → X=1 (x=0) oswa X=2 (x=ln 2).</em></p>
-      <p style="margin-top:6px;"><strong>2. Egzamen 2023 (Filozofi) :</strong> "Èske libète vle di fè tout sa w vle ?"<br><em style="color:#059669;">✔ Plan : I. Libète kòm endepandans | II. Limit lalwa ak rezon (Kant/Rousseau).</em></p>
-    </div>`;
+  document.getElementById('vip-box').innerHTML = '<div style="background:#f8fafc;border:1px solid #cbd5e1;padding:10px;border-radius:8px;margin-top:6px;"><h4 style="color:#0038a8;margin-bottom:6px;">📝 Egzamen MENFP & Korije — Seri ' + s + '</h4><p><strong>1. Egzamen 2024 (Matematik) :</strong> Rezoud nan ℝ : e^(2x) - 3e^x + 2 = 0.<br><em style="color:#059669;">✔ Korije : Poze X = e^x → X=1 (x=0) oswa X=2 (x=ln 2).</em></p><p style="margin-top:6px;"><strong>2. Egzamen 2023 (Filozofi) :</strong> "Èske libète vle di fè tout sa w vle ?"<br><em style="color:#059669;">✔ Plan : I. Libète kòm endepandans | II. Limit lalwa ak rezon (Kant/Rousseau).</em></p></div>';
             }
-            } else {
-                h += `<div style="background:#fffbeb; border:1px solid #f59e0b; padding:12px; border-radius:8px; text-align:center;">
-                        <p style="font-weight:bold; color:#b45309; margin-bottom:6px;">🔒 Rezime ${s} & 15 Ane Egzamen Bloke</p>
-                        <button class="btn" onclick="document.getElementById('modal').style.display='none'; go('p-vip', document.getElementById('b-vip'))">Debloke ak VIP (100 Gds)</button>
-                      </div>`;
-            }
-            showM("🎓 NS4 - Seri " + s, h);
-        }
+            function openUeh(f) {
+  let info = {
+    FMP: "FMP (Medsin / Famasi) : Biyoloji selilè, Chimi òganik, Fizik medikal, Kilti jeneral.",
+    FDS: "FDS (Syans / Jeni) : Matematik avanse (Analiz, Aljèb), Fizik mekanik, Chimi.",
+    FDSE: "FDSE (Dwa & Ekonomi) : Kilti jeneral, Fransè, Istwa d'Ayiti, Ekonomi politik.",
+    FASCH: "FASCH (Syans Imèn) : Sosyoloji, Sikoloji, Filozofi, Kilti jeneral & Redaksyon.",
+    FAMV: "FAMV (Agwonomi) : Biyoloji vejetal, Chimi mineral, Matematik, Ekoloji."
+  };
+  let h = '<p style="margin-bottom:8px;"><strong>🏛️ Pwogram Konkou ' + f + ' :</strong><br>' + (info[f] || "") + '</p>';
+  if (isVip()) {
+    h += '<div style="background:#ecfdf5;border:1px solid #10b981;padding:10px;border-radius:8px;"><strong>✅ Egzamen Konkou ' + f + ' (2015–2026) :</strong> Tout tès admisyon ak korije detaye debloke !</div>';
+  } else {
+    h += '<div style="background:#fffbeb;border:1px solid #f59e0b;padding:10px;border-radius:8px;text-align:center;"><p style="color:#b45309;font-weight:bold;margin-bottom:6px;">🔒 Tès Konkou ' + f + ' Bloke</p><button class="btn" onclick="document.getElementById(\'modal\').style.display=\'none\';go(\'p-vip\',document.getElementById(\'b-vip\'))">Aktive VIP (100 Gds)</button></div>';
+  }
+  showM("🎓 Konkou UEH — " + f, h);
+}
 
-        function openUeh() {
-            let h = `<p style="margin-bottom:8px;"><strong>FMP (Medsin) :</strong> Byoloji, Chimi, Fizik, Kilti Jeneral.<br><strong>FDS (Syans) :</strong> Matematik, Fizik, Chimi.<br><strong>FDSE (Dwa/Eko) :</strong> Kilti Jeneral, Fransè, Matematik.</p>`;
-            h += isVip() ? `<p style="background:#ecfdf5; color:#047857; padding:8px; border-radius:8px; font-weight:bold;">✅ Tout sijè konkou UEH pase yo debloke !</p>` : `<button class="btn" onclick="document.getElementById('modal').style.display='none'; go('p-vip', document.getElementById('b-vip'))">🔒 Pase VIP pou Egzamen Konkou UEH</button>`;
-            showM("🏛️ Concours UEH", h);
-        }
+function openBous() {
+  let h = '<p><strong>🌍 Bous Etid Disponib :</strong><br>• Kanada (Bous Ekselans Frankofoni)<br>• Lafrans (Campus France / Eiffel)<br>• Brezil (PEC-G) & Ayiti (BRH / UEH)</p><hr style="margin:8px 0;"><p><strong>🎁 Pwogram Ambassadeur :</strong> Pataje ID w la bay 5 zanmi ki aktive VIP epi resevwa <strong>1 Mwa VIP Gratis</strong> !</p>';
+  showM("🌍 Bous Etid & Ambassadeur", h);
+}
 
-        function openBous() {
-            let msg = encodeURIComponent("Dekouvri aplikasyon Bac & UEH Prep la : " + window.location.href);
-            showM("🌍 Bourses & Kado VIP", `<p style="margin-bottom:8px;">🇨🇦 <strong>Bous Kanada & Lafrans :</strong> Pwogram Lisans (1er cycle).<br>🇭🇹 <strong>Bous Ayiti :</strong> Pwogram MENFP ak inivèsite prive.</p><div style="background:#fffbeb; padding:10px; border-radius:8px; border:1px solid #f59e0b;">🎁 <strong>Ambassadeur :</strong> Envite 5 zanmi peye VIP 100 Gds = 1 mwa VIP gratis !<br><a href="https://wa.me{msg}" target="_blank" style="display:block; background:#059669; color:white; text-align:center; padding:8px; border-radius:6px; text-decoration:none; font-weight:bold; margin-top:6px;">📲 Pataje sou WhatsApp</a></div>`);
-        }
+function calcMoy() {
+  let n = parseFloat(prompt("Antre total pwen ou fè (ex: 1150) :"));
+  let c = parseFloat(prompt("Antre total koyefisyan seri w la (ex: 1900) :"));
+  if (n > 0 && c > 0) {
+    let m = ((n / c) * 10).toFixed(2);
+    alert("📊 Mwayèn ou se : " + m + " / 10 (" + (m >= 5 ? "✅ ADMI !" : "❌ Refè efò") + ")");
+  }
+}
 
-        function openRank() {
-            let me = (localStorage.getItem('u_name') || "Ou menm") + " (" + (localStorage.getItem('u_sch') || "Lekòl ou") + ")";
-            let pts = localStorage.getItem('u_pts') || "0";
-            showM("🏆 Klasman Nasyonal", `<p style="margin-bottom:8px;">🥇 Jean-Baptiste Marc (Canado) — 980 pts<br>🥈 Pierre-Louis Sarah (Ste-Rose) — 920 pts<br>🥉 Désir Schneider (Lycée Geffrard) — 860 pts</p><div style="background:#fef3c7; padding:9px; border-radius:8px; font-weight:bold;">⭐ Plas pa w : ${me} — ${pts} pts</div>`);
-        }
-
-        const qs = [
-            { q: "Ki otè ki ekri : « Je pense, donc je suis » ?", o: ["Freud", "Descartes", "Rousseau"], a: 1 },
-            { q: "Derive f(x) = ln(3x) se :", o: ["1/x", "3/x", "1/3x"], a: 0 },
-            { q: "Dat okipasyon amerikèn nan an Ayiti :", o: ["1803", "1915", "1986"], a: 1 },
-            { q: "Ane kreyasyon UEH :", o: ["1944", "1804", "1987"], a: 0 }
-        ];
-        let qi = 0;
-        function loadQ() {
-            let item = qs[qi];
-            document.getElementById('q-txt').innerText = (qi + 1) + ". " + item.q;
-            let div = document.getElementById('q-btns'); div.innerHTML = "";
-            item.o.forEach((opt, idx) => {
-                div.innerHTML += `<button class="btn" style="background:#f1f5f9; color:#0f172a; text-align:left;" onclick="ansQ(${idx === item.a})">${opt}</button>`;
-            });
-        }
-        loadQ();
-        function ansQ(ok) {
-            if (ok) { alert("✅ Bon repons ! +20 pts"); localStorage.setItem('u_pts', parseInt(localStorage.getItem('u_pts') || 0) + 20); upUi(); }
-            else { alert("❌ Move repons !"); }
-            qi = (qi + 1) % qs.length; loadQ();
-        }
-
-        function calcBac() {
-            let t = (parseFloat(document.getElementById('n1').value)||0) + (parseFloat(document.getElementById('n2').value)||0) + (parseFloat(document.getElementById('n3').value)||0) + (parseFloat(document.getElementById('n4').value)||0);
-            document.getElementById('bac-out').innerText = t >= 500 ? ("🎉 Total : " + t + "/1000 — OU ADMIS !") : ("⚠️ Total : " + t + "/1000 — Ou manke " + (500 - t) + " pwen.");
-        }
-
-        function showM(t, b) { document.getElementById('m-title').innerText = t; document.getElementById('m-body').innerHTML = b; document.getElementById('modal').style.display = 'flex'; }
-    </script>
+function startQuiz() {
+  let q = [
+    { t: "Ki dat Endepandans Ayiti ?", a: "1804" },
+    { t: "Ki derive fonksyon f(x) = x² ?", a: "2x" },
+    { t: "Ki senbòl chimik Dlo ?", a: "H2O" }
+  ];
+  let item = q[Math.floor(Math.random() * q.length)];
+  let rep = prompt("🏆 QUIZ RAPID :\n" + item.t);
+  if (rep && rep.trim().toLowerCase() === item.a.toLowerCase()) {
+    let pts = parseInt(localStorage.getItem('u_pts') || "0") + 10;
+    localStorage.setItem('u_pts', pts);
+    upUi();
+    alert("🎉 Bon repons ! +10 pwen !");
+  } else if (rep !== null) {
+    alert("❌ Move repons. Bon repons lan se : " + item.a);
+  }
+}
+</script>
 </body>
 </html>
