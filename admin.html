@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ht">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin 42402215 - Kòd VIP</title>
+    <style>
+        body { background: #0f172a; color: white; font-family: sans-serif; display: flex; justify-content: center; align-items: center; min-height: 100vh; margin: 0; padding: 15px; }
+        .box { background: #1e293b; padding: 22px; border-radius: 16px; max-width: 400px; width: 100%; border: 2px solid #f59e0b; }
+        h2 { color: #f59e0b; margin-top: 0; font-size: 18px; }
+        label { font-size: 12px; font-weight: bold; color: #cbd5e1; display: block; margin-top: 12px; }
+        input, select { width: 100%; padding: 12px; margin-top: 5px; border-radius: 10px; border: 1px solid #475569; background: #0f172a; color: white; font-size: 15px; font-weight: bold; box-sizing: border-box; text-transform: uppercase; }
+        button { width: 100%; background: #f59e0b; color: #0f172a; border: none; padding: 13px; border-radius: 10px; font-weight: 900; font-size: 14px; margin-top: 16px; cursor: pointer; }
+        .res { display: none; background: #064e3b; border: 1px solid #10b981; padding: 14px; border-radius: 10px; margin-top: 16px; text-align: center; }
+        .code-txt { font-size: 20px; font-family: monospace; font-weight: 900; color: #34d399; letter-spacing: 1px; margin: 8px 0; }
+    </style>
+</head>
+<body>
+    <div class="box">
+        <h2>🔐 Jeneratè Kòd VIP (Admin)</h2>
+        <p style="font-size:12px; color:#94a3b8;">Kle Sekrè : <strong>42402215</strong></p>
+
+        <label>1. ID Aparèy Elèv la (ex: HT-2190) :</label>
+        <input type="text" id="el-id" placeholder="HT-2190">
+
+        <label>2. Pake li peye sou Natcash (42402215) :</label>
+        <select id="el-plan">
+            <option value="M1">100 Gds — 1 Mwa (30 Jou)</option>
+            <option value="Y1">400 Gds — 1 Ane (365 Jou)</option>
+        </select>
+
+        <button onclick="gen()">⚡ Jenere Kòd VIP la</button>
+
+        <div id="res-box" class="res">
+            <div style="font-size:11px; color:#a7f3d0;">Voye kòd sa a bay elèv la :</div>
+            <div id="out-code" class="code-txt"></div>
+            <button style="background:#10b981; color:white; margin-top:5px; padding:8px;" onclick="copyC()">📋 Kopye Kòd la</button>
+        </div>
+    </div>
+
+    <script>
+        const SECRET_KEY = "42402215_AYITI_VIP";
+
+        function gen() {
+            const id = document.getElementById('el-id').value.trim().toUpperCase();
+            const plan = document.getElementById('el-plan').value;
+            if (!id) { alert("Antre ID elèv la !"); return; }
+
+            const raw = id + "-" + plan + "-" + SECRET_KEY;
+            let h = 0;
+            for (let i = 0; i < raw.length; i++) { h = ((h << 5) - h) + raw.charCodeAt(i); h |= 0; }
+            const sig = Math.abs(h).toString(36).toUpperCase().padStart(6, 'X').slice(0, 6);
+            const finalCode = plan + "-" + id.replace('HT-', '') + "-" + sig;
+
+            document.getElementById('out-code').innerText = finalCode;
+            document.getElementById('res-box').style.display = 'block';
+        }
+
+        function copyC() {
+            navigator.clipboard.writeText(document.getElementById('out-code').innerText);
+            alert("Kòd kopye !");
+        }
+    </script>
+</body>
+</html>
