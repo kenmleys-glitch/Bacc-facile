@@ -1,6 +1,5 @@
 // BAZ DONE VRÈ FÈY EGZAMEN OFISYÈL MENFP (2012 - 2026)
-const ANNEES_15 =;
-
+const ANNEES_15 = Array.from({length: 15}, (_, i) => 2026 - i);
 const SUJETS_OFFICIELS = {
     SMP: [
         {
