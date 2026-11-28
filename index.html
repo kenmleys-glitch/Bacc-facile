@@ -260,6 +260,83 @@
     <script src="classement.js"></script>
 </body>
 </html>
+    <script>
+        const NATCASH_NUM = "50942402215";
+        const WA_NUM      = "50942402215";
+        const SALT        = "AYITI_NS4_UEH_2026_GOLD";
 
+        let devId = localStorage.getItem('student_device_id');
+        if (!devId) {
+            devId = "HT-" + Math.floor(1000 + Math.random() * 9000);
+            localStorage.setItem('student_device_id', devId);
+        }
+
+        function isVip() {
+            const exp = localStorage.getItem('vip_expiry');
+            return exp && (new Date().getTime() < parseInt(exp));
+        }
+
+        function loadProfile() {
+            document.getElementById('user-name-display').innerText = localStorage.getItem('st_name') || "Elèv NS4";
+            document.getElementById('user-school-display').innerText = localStorage.getItem('st_school') || "Lycée / Collège d'Haïti";
+            document.getElementById('user-pts-display').innerText = localStorage.getItem('st_pts') || "0";
+            if (document.getElementById('dev-id-text')) document.getElementById('dev-id-text').innerText = devId;
+            if (document.getElementById('nat-num-text')) document.getElementById('nat-num-text').innerText = "509 4240-2215";
+            if (document.getElementById('qr-natcash')) {
+                document.getElementById('qr-natcash').src = "https://qrserver.com";
+            }
+            if (isVip()) {
+                document.getElementById('vip-status-pill').innerText = "Kont VIP Aktif ⭐ (" + devId + ")";
+                document.getElementById('vip-status-pill').classList.add('active');
+                document.getElementById('ad-banner').style.display = 'none';
+            }
+        }
+        loadProfile();
+
+        function editProfile() {
+            const n = prompt("Non ak Siyati w :", localStorage.getItem('st_name') || "");
+            if (n) localStorage.setItem('st_name', n);
+            const s = prompt("Non Lekòl ou :", localStorage.getItem('st_school') || "");
+            if (s) localStorage.setItem('st_school', s);
+            loadProfile();
+        }
+
+        function switchPage(pageId, btn) {
+            document.querySelectorAll('.tab-page').forEach(p => p.classList.remove('active'));
+            document.getElementById(pageId).classList.add('active');
+            document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+            if (btn) btn.classList.add('active');
+        }
+
+        function showModal(title, html) {
+            document.getElementById('modal-title').innerText = title;
+            document.getElementById('modal-body').innerHTML = html;
+            document.getElementById('info-modal').style.display = 'flex';
+        }
+        function closeModal() { document.getElementById('info-modal').style.display = 'none'; }
+
+        function openUehModal() {
+            let html = `<p style="margin-bottom:10px;">Preparasyon pa fakilte UEH :</p>
+                        <div style="background:#f8fafc; padding:10px; border-radius:8px; margin-bottom:8px; border-left:4px solid #0038a8;"><strong>FMP (Medsin & Famasi) :</strong> Byoloji, Chimi, Fizik, Kilti Jeneral.</div>
+                        <div style="background:#f8fafc; padding:10px; border-radius:8px; margin-bottom:8px; border-left:4px solid #059669;"><strong>FDS (Fakilte Syans) :</strong> Matematik, Fizik, Chimi.</div>
+                        <div style="background:#f8fafc; padding:10px; border-radius:8px; margin-bottom:10px; border-left:4px solid #d21034;"><strong>FDSE (Dwa & Ekonomi) :</strong> Kilti Jeneral, Fransè, Matematik.</div>`;
+            if (!isVip()) {
+                html += `<button class="btn-blue" onclick="closeModal(); switchPage('page-vip', document.getElementById('nav-vip'))">🔒 Pase VIP (100 Gds) pou Egzamen Konkou UEH yo</button>`;
+            } else {
+                html += `<div style="background:#ecfdf5; color:#047857; padding:10px; border-radius:8px; font-weight:700;">✅ Aksè VIP Aktif : Tout sijè konkou UEH yo ouvè !</div>`;
+            }
+            showModal("🏛️ Concours Université (UEH)", html);
+        }
+
+        function openBoursesModal() {
+            const shareMsg = encodeURIComponent("Dekouvri aplikasyon Bac & UEH Prep la (NS4, Konkou UEH, Bous) : " + window.location.href);
+            const html = `<div style="background:#fffbeb; border:1px solid #f59e0b; padding:10px; border-radius:8px; margin-bottom:10px;">
+                            <strong>🎁 Pwogram Ambassadeur :</strong> Pataje app la ak 5 zanmi. Lè yo peye VIP 100 Gds, ou jwenn 1 mwa gratis !
+                            <a href="https://wa.me{shareMsg}" target="_blank" style="display:block; background:#059669; color:white; text-align:center; padding:8px; border-radius:6px; text-decoration:none; font-weight:700; margin-top:6px;">📲 Pataje sou WhatsApp</a>
+                          </div>
+                          <div style="margin-bottom:8px;"><strong>🇨🇦 Bous Kanada & Lafrans :</strong> Pwogram 1er cycle (Lisans) pou bachelye ayisyen.</div>
+                          <div><strong>🇭🇹 Bous Lokal Ayiti :</strong> Pwogram bous MENFP ak inivèsite prive yo.</div>`;
+            showModal("🌍 Bourses & Ambassadeur", html);
+        }
 </body>
 </html>
