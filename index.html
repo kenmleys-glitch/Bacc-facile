@@ -180,7 +180,7 @@
         <script>
         const NATCASH_NUM = "50942402215";
         const WA_NUM      = "50942402215";
-const SALT = "42402215_AYITI_VIP";
+
         let devId = localStorage.getItem('student_device_id');
         if (!devId) {
             devId = "HT-" + Math.floor(1000 + Math.random() * 9000);
@@ -248,7 +248,7 @@ const SALT = "42402215_AYITI_VIP";
             showModal("🌍 Bourses & Ambassadeur", html);
         }
 
-                function makeVipCode(id, plan) {
+        function makeVipCode(id, plan) {
             const raw = id.trim().toUpperCase() + "-" + plan + "-42402215";
             let h = 0;
             for (let i = 0; i < raw.length; i++) { h = ((h << 5) - h) + raw.charCodeAt(i); h |= 0; }
@@ -258,21 +258,14 @@ const SALT = "42402215_AYITI_VIP";
 
         function checkVipCode() {
             const code = document.getElementById('vip-input').value.trim().toUpperCase();
-
-            // MÒD SEKRÈ ADMIN (Tape 42402215 pou ouvri jeneratè kòd la!)
             if (code === "42402215") {
                 const targetId = prompt("🔐 ADMIN : Antre ID Aparèy Elèv la (ex: " + devId + ") :", devId);
                 if (!targetId) return;
                 const plan = confirm("Klike OK pou 1 ANE (400 Gds) — oswa Cancel pou 1 MWA (100 Gds)") ? "Y1" : "M1";
-                const generated = makeVipCode(targetId, plan);
-                prompt("Men Kòd VIP elèv la (Kopye l) :", generated);
+                prompt("Men Kòd VIP elèv la (Kopye l) :", makeVipCode(targetId, plan));
                 return;
             }
-
-            let days = 0;
-            if (code === makeVipCode(devId, "M1")) days = 30;
-            else if (code === makeVipCode(devId, "Y1")) days = 365;
-
+            let days = (code === makeVipCode(devId, "M1")) ? 30 : ((code === makeVipCode(devId, "Y1")) ? 365 : 0);
             if (days > 0) {
                 localStorage.setItem('vip_expiry', new Date().getTime() + (days * 86400000));
                 alert("🎉 Felisitasyon ! Kont VIP aktive pou " + days + " jou !");
@@ -280,13 +273,6 @@ const SALT = "42402215_AYITI_VIP";
             } else {
                 alert("❌ Kòd sa a pa bon pou aparèy " + devId);
             }
-                    }
-            let days = (code === check("M1")) ? 30 : ((code === check("Y1")) ? 365 : 0);
-            if (days > 0) {
-                localStorage.setItem('vip_expiry', new Date().getTime() + (days * 86400000));
-                alert("🎉 Felisitasyon ! Kont VIP aktive pou " + days + " jou !");
-                loadProfile();
-            } else { alert("❌ Kòd sa a pa bon pou aparèy " + devId); }
         }
 
         function copyNat() { navigator.clipboard.writeText(NATCASH_NUM); alert("Nimewo Natcash kopye : 509 4240-2215"); }
@@ -332,3 +318,5 @@ const SALT = "42402215_AYITI_VIP";
     <script src="classement.js"></script>
 </body>
 </html>
+
+        
