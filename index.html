@@ -203,8 +203,32 @@
             let h = `<p style="background:#eff6ff; padding:8px; border-radius:8px; margin-bottom:8px;">🏛️ <strong>Pwogram Ofisyèl MENFP — Seri ${s}</strong></p>`;
             h += `<div style="border:1px solid #cbd5e1; padding:9px; border-radius:8px; margin-bottom:8px;"><strong>📖 Filozofi (Gratis) :</strong> Konsyans (Descartes) vs Enkonsyan (Freud). Sitasyon kle pou disètasyon.</div>`;
             if (isVip()) {
-                h += `<div style="background:#ecfdf5; border:1px solid #10b981; padding:10px; border-radius:8px; margin-bottom:8px;"><strong>✅ Tout Rezime Seri ${s} :</strong> Matematik, Fizik, Chimi, SVT, Ekonomi, Istwa/Jeyo konplè.</div>
-                      <div style="background:#ecfdf5; border:1px solid #10b981; padding:10px; border-radius:8px;"><strong>📄 Fèy Egzamen MENFP (2012–2026) :</strong> Tout 15 ane egzamen Seri ${s} + Korije ofisyèl yo.</div>`;
+  h += `<div onclick="showMat('${s}')" style="cursor:pointer; background:#ecfdf5; border:2px solid #10b981; padding:10px; border-radius:8px; margin-bottom:8px;">
+          <strong>✅ Tout Rezime Seri ${s} (Klike la) :</strong><br>Matematik, Fizik, Chimi, SVT, Ekonomi, Istwa/Jeyo.
+        </div>
+        <div onclick="showExam('${s}')" style="cursor:pointer; background:#eff6ff; border:2px solid #0038a8; padding:10px; border-radius:8px; margin-bottom:8px;">
+          <strong>📄 Fèy Egzamen MENFP 2012–2026 (Klike la) :</strong><br>Tout 15 ane egzamen Seri ${s} + Korije ofisyèl yo.
+        </div>
+        <div id="vip-content-box"></div>`;
+            }
+            function showMat(s) {
+  document.getElementById('vip-content-box').innerHTML = `
+    <div style="background:#f8fafc; border:1px solid #cbd5e1; padding:10px; border-radius:8px; margin-top:6px;">
+      <h4 style="color:#059669; margin-bottom:6px;">📚 Fòmil & Rezime Kle — Seri ${s}</h4>
+      <p><strong>• Matematik :</strong> Fonksyon logaritmik (ln), Ekspoansyèl, Entegral, Konplèks (z = a + bi).</p>
+      <p style="margin-top:4px;"><strong>• Fizik / Chimi :</strong> Lwa Newton, Endiksyon elektwomayetik, Asid-Baz (pH = -log[H3O+]), Alkan/Alkèn.</p>
+      <p style="margin-top:4px;"><strong>• SVT / Ekonomi :</strong> Jenetik (ADN/ARN), Sistèm nève, PIB, Enflasyon ak Chomaj an Ayiti.</p>
+    </div>`;
+}
+
+function showExam(s) {
+  document.getElementById('vip-content-box').innerHTML = `
+    <div style="background:#f8fafc; border:1px solid #cbd5e1; padding:10px; border-radius:8px; margin-top:6px;">
+      <h4 style="color:#0038a8; margin-bottom:6px;">📝 Egzamen MENFP & Korije — Seri ${s}</h4>
+      <p><strong>1. Egzamen 2024 (Matematik) :</strong> Rezoud nan ℝ : e^(2x) - 3e^x + 2 = 0.<br><em style="color:#059669;">✔ Korije : Poze X = e^x → X=1 (x=0) oswa X=2 (x=ln 2).</em></p>
+      <p style="margin-top:6px;"><strong>2. Egzamen 2023 (Filozofi) :</strong> "Èske libète vle di fè tout sa w vle ?"<br><em style="color:#059669;">✔ Plan : I. Libète kòm endepandans | II. Limit lalwa ak rezon (Kant/Rousseau).</em></p>
+    </div>`;
+            }
             } else {
                 h += `<div style="background:#fffbeb; border:1px solid #f59e0b; padding:12px; border-radius:8px; text-align:center;">
                         <p style="font-weight:bold; color:#b45309; margin-bottom:6px;">🔒 Rezime ${s} & 15 Ane Egzamen Bloke</p>
